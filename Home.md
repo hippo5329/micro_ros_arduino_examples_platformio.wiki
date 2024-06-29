@@ -156,7 +156,7 @@ Update micro_ros_arduino_examples_platformio/platformio/platformio.ini with agen
         '-D WIFI_SSID="wifi_ssid"'
         '-D WIFI_PSK="wifi_password"'
 
-Take int32_publisher as an example, build and upload to esp32.
+Take micro-ros_publisher as an example, build and upload to esp32.
 
     cd micro_ros_arduino_examples_platformio/micro-ros_publisher
     pio run -e esp32_wifi -t upload
