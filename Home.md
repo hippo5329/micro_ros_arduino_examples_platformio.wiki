@@ -1,1 +1,212 @@
-Welcome to the micro_ros_arduino_examples_platformio wiki!
+# micro_ros_arduino_examples_platformio
+
+This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) to platformio.
+
+Supported examples:
+
+- micro-ros_subscriber
+- micro-ros_subscriber_twist
+- micro-ros_addtwoints_service
+- micro-ros_time_sync
+- micro-ros_publisher
+- micro-ros_types_handling
+- micro-ros_reconnection_example
+
+Unsupported examples due to specific boards/sensors requirement:
+
+- micro-ros_IMU_ML
+- micro-ros_tf_publisher
+- micro-ros_decibels
+
+Removed examples:
+
+- micro-ros_publisher_ethernet = micro-ros_publisher
+- micro-ros_publisher_wifi = micro-ros_publisher
+
+## Supported boards
+
+portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, nanorp2040connect, pico.
+
+## Supported ROS and Linux distributions
+
+- rolling -- ubuntu 24.04
+- jazzy -- ubuntu 24.04
+- iron -- ubuntu 22.04
+- humble -- ubuntu 22.04 - Recommended
+- (foxy EOL) -- (ubuntu 20.04 EOL)
+
+## Install the software
+
+### Prepare
+
+Install essential build tools. Remove brltty package which interferes with CH340 USB serial on some esp32 boards.
+
+    sudo apt remove brltty -y
+    sudo apt install python3-venv build-essential cmake git curl -y
+
+### Install ROS2
+
+Install ROS2. Make sure the ROS2 setup is sourced.
+
+Replace "humble" with the ROS distro you will use.
+
+    sudo apt update && sudo apt install -y curl
+    sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+    sudo apt update
+    sudo apt install -y ros-humble-desktop ros-dev-tools python3-colcon-common-extensions python3-pip
+    sudo apt update
+    sudo rosdep init
+    rosdep update
+    echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+    source ~/.bashrc
+
+### Build micro-ROS agent
+
+As we do not use micro_ros_setup to build firmware, we do not need to install micro_ros_setup. We can build micro-ROS agent without micro_ros_setup.
+
+    mkdir ~/uros_ws/src -p
+    cd ~/uros_ws/src
+    git clone -b $ROS_DISTRO https://github.com/micro-ROS/micro-ROS-Agent.git
+    git clone -b $ROS_DISTRO https://github.com/micro-ROS/micro_ros_msgs.git
+    cd ..
+    rosdep update
+    rosdep install --from-paths src --ignore-src -r -y
+    colcon build
+    echo "source $HOME/uros_ws/install/setup.bash" >> ~/.bashrc
+    source ~/.bashrc
+
+### Install Platformio and udev rules
+
+    curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
+    python3 get-platformio.py
+    echo "PATH="$PATH:$HOME/.platformio/penv/bin"" >> ~/.bashrc
+    source ~/.bashrc
+    curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules | sudo tee /etc/udev/rules.d/99-platformio-udev.rules
+    sudo service udev restart
+    sudo usermod -a -G dialout $USER
+    sudo usermod -a -G plugdev $USER
+
+### Clone examples repository
+
+    git clone https://github.com/hippo5329/micro_ros_arduino_examples_platformio.git
+
+## Serial transport
+
+Take micro-ros_publisher as an example, build and upload to esp32.
+
+    cd micro_ros_arduino_examples_platformio/micro-ros_publisher
+    pio run -e esp32 -t upload
+
+Then connect to micro-ROS serial agent.
+
+    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 --baudrate 115200
+
+Screen output after connect.
+
+    [1718994292.702493] info     | TermiosAgentLinux.cpp | init                     | running...             | fd: 14
+    [1718994292.702712] info     | Root.cpp           | set_verbose_level        | logger setup           | verbose_level: 4
+    [1718994293.013253] info     | Root.cpp           | create_client            | create                 | client_key: 0x64E60CB5, session_id: 0x81
+    [1718994293.013293] info     | SessionManager.hpp | establish_session        | session established    | client_key: 0x64E60CB5, address: 0
+    [1718994293.033488] info     | ProxyClient.cpp    | create_participant       | participant created    | client_key: 0x64E60CB5, participant_id: 0x000(1)
+    [1718994293.049832] info     | ProxyClient.cpp    | create_topic             | topic created          | client_key: 0x64E60CB5, topic_id: 0x000(2), participant_id: 0x000(1)
+    [1718994293.060696] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x64E60CB5, publisher_id: 0x000(3), participant_id: 0x000(1)
+    [1718994293.072949] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x64E60CB5, datawriter_id: 0x000(5), publisher_id: 0x000(3)
+
+## Check topic
+
+Open another terminal to check the publisher node and topic.
+
+    ubuntu@better-snipe:~$ ros2 node list
+    /micro_ros_arduino_node
+
+    ubuntu@better-snipe:~$ ros2 node info /micro_ros_arduino_node
+    /micro_ros_arduino_node
+    Subscribers:
+    Publishers:
+        /micro_ros_arduino_node_publisher: std_msgs/msg/Int32
+    Service Servers:
+    Service Clients:
+    Action Servers:
+    Action Clients:
+
+    ubuntu@better-snipe:~$ ros2 topic list -t
+    /micro_ros_arduino_node_publisher [std_msgs/msg/Int32]
+    /parameter_events [rcl_interfaces/msg/ParameterEvent]
+    /rosout [rcl_interfaces/msg/Log]
+
+    ubuntu@better-snipe:~$ ros2 topic echo /micro_ros_arduino_node_publisher
+    data: 162
+    ---
+    data: 163
+    ---
+    data: 164
+    ---
+
+## Wifi transport
+
+Update micro_ros_arduino_examples_platformio/platformio/platformio.ini with agent ip (ie. your computer's ip) and wifi keys.
+
+    [env]
+    ...
+    build_flags =
+        ...
+        '-D AGENT_IP={ 192, 168, 1, 100 }'
+        '-D AGENT_PORT=8888'
+        '-D WIFI_SSID="wifi_ssid"'
+        '-D WIFI_PSK="wifi_password"'
+
+Take int32_publisher as an example, build and upload to esp32.
+
+    cd micro_ros_arduino_examples_platformio/micro-ros_publisher
+    pio run -e esp32_wifi -t upload
+
+Run micro-ROS wifi agent.
+
+    ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+
+Screen output of agent after connected.
+
+    [1719004509.846308] info     | UDPv4AgentLinux.cpp | init                     | running...             | port: 8888
+    [1719004509.846534] info     | Root.cpp           | set_verbose_level        | logger setup           | verbose_level: 4
+    [1719004511.136599] info     | Root.cpp           | create_client            | create                 | client_key: 0x6CFC0C00, session_id: 0x81
+    [1719004511.136763] info     | SessionManager.hpp | establish_session        | session established    | client_key: 0x6CFC0C00, address: 192.168.1.101:47138
+    [1719004511.348916] info     | ProxyClient.cpp    | create_participant       | participant created    | client_key: 0x6CFC0C00, participant_id: 0x000(1)
+    [1719004511.399397] info     | ProxyClient.cpp    | create_topic             | topic created          | client_key: 0x6CFC0C00, topic_id: 0x000(2), participant_id: 0x000(1)
+    [1719004511.416526] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x6CFC0C00, publisher_id: 0x000(3), participant_id: 0x000(1)
+    [1719004511.461559] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x6CFC0C00, datawriter_id: 0x000(5), publisher_id: 0x000(3)
+
+Open another terminal to check the publisher node and topic as it was in serial transport.
+
+## Add two int service example
+
+    cd micro_ros_arduino_examples_platformio/micro-ros_addtwoints_service
+
+Build, upload and connect to micro-ROS agent as before. Open another terminal to call the service.
+
+    ros2 service call <service_name> <service_type> <arguments>
+    ros2 interface show <type_name>
+
+    ros2 service call /addtwoints example_interfaces/srv/AddTwoInts "{ a: 12, b: 13 }"
+
+    ubuntu@better-snipe:~$ ros2 node list
+    /add_twoints_client_rclc
+
+    ubuntu@better-snipe:~$ ros2 node info /add_twoints_client_rclc
+    /add_twoints_client_rclc
+    Subscribers:
+    Publishers:
+    Service Servers:
+        /addtwoints: example_interfaces/srv/AddTwoInts
+    Service Clients:
+    Action Servers:
+    Action Clients:
+
+    ubuntu@better-snipe:~$ ros2 service list -t
+    /addtwoints [example_interfaces/srv/AddTwoInts]
+
+    ubuntu@better-snipe:~$ ros2 service call /addtwoints example_interfaces/srv/AddTwoInts "{ a: 12, b: 23 }"
+    requester: making request: example_interfaces.srv.AddTwoInts_Request(a=12, b=23)
+
+    response:
+    example_interfaces.srv.AddTwoInts_Response(sum=35)
