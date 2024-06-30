@@ -252,7 +252,7 @@ Open browser. Sign-in to your github. In Profile - Settings - SSH and GPG keys -
 
 ### Import SSH key from github to Rpi
 
-You may create your Rpi SD card using RPI Imager, select "Ubuntu 22.04 LTS Server" and setup your WIFI keys, username and password. After you login the Rpi on screen or ssh, import the ssk key from github.
+You may create your Rpi SD card using RPI Imager, select "Ubuntu 22.04 LTS Server" and setup your WIFI keys, username, password and ssh key XXXXXX. Or, after you login the Rpi on screen or ssh, import the ssk key from github.
 
     sudo apt install -y ssh-import-id
     ssh-import-id-gh <your github account name>
