@@ -217,13 +217,13 @@ If you run Windows or Linux desktop and want to develop on Rpi4/5, you can use r
 
 Overview
 
-1. Install VSCode on Windows
+1. Install VSCode on Windows or Linux desktop
 2. Install Remote development extension on VSCode
-3. Generate SSH key pair on Windows
+3. Generate SSH key pair on Windows or Linux desktop
 4. Upload SSH public key to your github account
 5. Import SSH key from github to Rpi
-6. Connect to Rpi from VSCode on Windows
-7. Edit and build your application on Rpi through VSCode on Windows
+6. Connect to Rpi from VSCode on Windows or Linux desktop
+7. Edit and build your application on Rpi through VSCode on Windows or Linux desktop
 
 In details
 
@@ -236,7 +236,7 @@ https://code.visualstudio.com/download
 
 Run VSCode and add the "Remote Development" extension from microsoft.com.
 
-### Generate SSH key pair on Windows
+### Generate SSH key pair on Windows or Linux desktop
 
 Run PowerShell on Windows or open a terminal on Linux desktop. Run ssh-keygen and press Enter to the questions.
 
@@ -259,7 +259,7 @@ You may create your Rpi SD card using RPI Imager, select "Ubuntu 22.04 LTS Serve
 
 It should install and list your public keys on github.
 
-### Connect to Rpi from VSCode on Windows
+### Connect to Rpi from VSCode on Windows or Linux desktop
 
 From VSCode, press F1, search SSH, Remote SSH: Add New SSH Host, enter the command below, change ubuntu to your username on Rpi, change 192.168.1.100 to your Rpi IP address.
 
@@ -267,6 +267,6 @@ From VSCode, press F1, search SSH, Remote SSH: Add New SSH Host, enter the comma
 
 Save it to .ssh/config on your Windows account. Press F1 again, search SSH, Remote SSH: Connect to Host.. or Connect current Windows to Host..
 
-### Edit and build your application on Rpi through VSCode on Windows
+### Edit and build your application on Rpi through VSCode on Windows or Linux desktop
 
 Now the VSCode is connected to the remote Rpi. You may install VSCode extensions, such as Platformio, GitLens etc, to your Rpi. And clone repository from github, edit, build and develop to Rpi from your Windows or Linux desktop. The code will be built on the Rpi. This way, you develop remotely on your VSCode on Windows or Linux desktop. You do not need a monitor connected to your Rpi.
