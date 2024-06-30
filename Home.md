@@ -210,3 +210,63 @@ Build, upload and connect to micro-ROS agent as before. Open another terminal to
 
     response:
     example_interfaces.srv.AddTwoInts_Response(sum=35)
+
+## Development on Windows and use VScode remote development SSH to Rpi4/5
+
+If you run Windows and want to develop on Rpi4/5, you can use remote development SSH feature of VSCode. Though the setup may take some time, it will save a lot of time in the future.
+
+Overview
+
+1. Install VSCode on Windows
+2. Install Remote development extension on VSCode
+3. Generate SSH key pair on Windows
+4. Upload SSH public key to your github account
+5. Import SSH key from github to Rpi
+6. Connect to Rpi from VSCode on Windows
+7. Edit and build your application on Rpi through VSCode on Windows
+
+In details
+
+### Install VSCode on Windows
+
+Open browser on Windows. Download and install VSCode.
+https://code.visualstudio.com/download
+
+### Install Remote development extension on VSCode
+
+Run VSCode and add the "Remote Development" extension from microsoft.com.
+
+### Generate SSH key pair on Windows
+
+Run PowerShell. Run ssh-keygen and press Enter to the questions.
+
+    ssh-keygen -t ed25519
+    cat .ssh/id_ed25519.pub
+    XXXXXX
+
+The long string XXXXXX is your SSH public key. Copy it to clipboard.
+
+### Upload SSH public key to your github account
+
+Open browser. Sign-in to your github. In Profile - Settings - SSH and GPG keys - New SSH Key, paste the key from your clipboard and save.
+
+### Import SSH key from github to Rpi
+
+You may create your Rpi SD card using RPI Imager, select "Ubuntu 22.04 LTS Server" and setup your WIFI keys, username and password. After you login the Rpi on screen or ssh, import the ssk key from github.
+
+    sudo apt install -y ssh-import-id
+    ssh-import-id-gh <your github account name>
+
+It should list your public keys on github.
+
+### Connect to Rpi from VSCode on Windows
+
+From VSCode, press F1, search SSH, Remote SSH: Add New SSH Host, enter the command below, change ubuntu to your username on Rpi, change 192.168.1.100 to your Rpi IP address.
+
+    ssh ubuntu@192.168.1.100
+
+Save it to .ssh/config on your Windows account. Press F1 again, search SSH, Remote SSH: Connect to Host.. or Connect current Windows to Host..
+
+### Edit and build your application on Rpi through VSCode on Windows
+
+Now the VSCode is connected to the remote Rpi. You may install VSCode extensions, such as Platformio, GitLens etc, to your Rpi. And clone repository from github, edit, build and develop to Rpi. The code will be built on the Rpi Ubuntu. That is, you develop remotely on your VSCode on Windows. You do not need a monitor connected to your Rpi.
