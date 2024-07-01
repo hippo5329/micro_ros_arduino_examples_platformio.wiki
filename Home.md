@@ -294,3 +294,5 @@ Vscode on windows or Linux desktop is your command center. You can open terminal
 [ROS2 and VSCode](https://picknik.ai/vscode/docker/ros2/2024/01/23/ROS2-and-VSCode.html) - 2024 very new
 
 [micro-ROS demos on Platformio](https://github.com/hippo5329/micro-ROS-demos-platformio/wiki)
+
+[linorobot2_hardware firmware for mobile robots](https://github.com/hippo5329/linorobot2_hardware/wiki)
