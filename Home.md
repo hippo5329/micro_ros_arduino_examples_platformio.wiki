@@ -302,3 +302,5 @@ Vscode on windows or Linux desktop is your command center. You can open terminal
 [micro-ROS demos on Platformio](https://github.com/hippo5329/micro-ROS-demos-platformio/wiki)
 
 [linorobot2_hardware firmware for mobile robots](https://github.com/hippo5329/linorobot2_hardware/wiki)
+
+[VNC server](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-22-04) Install VNC server on Rpi, and view RVIZ etc on Windows with VNC viewer.
