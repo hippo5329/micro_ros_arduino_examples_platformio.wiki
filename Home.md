@@ -273,7 +273,7 @@ Now the VSCode is connected to the remote Rpi. Open a terminal in vscode to run 
 
 You will install VSCode extensions, such as Platformio, GitLens etc, to your Rpi. And clone repository from github, edit, build and develop to Rpi from your Windows or Linux desktop. The code will be built on the Rpi. This way, you develop remotely on your VSCode on Windows or Linux desktop. You do not need a monitor connected to your Rpi.
 
-You may start with the Blink example. It is the "hello world" for micro-controller. It should be run when we get a new board as a first test.
+You may start with the Blink example. It is the "hello world" for micro-controller. It should be run when we get a new board as the first test.
 
 https://github.com/hippo5329/Blink-platformio
 
@@ -285,9 +285,15 @@ Vscode on windows or Linux desktop is your command center. You can open terminal
 
 ## Additional tutorials
 
+[Learn VSCode](https://code.visualstudio.com/learn)
+
+[Learn VSCode SSH](https://code.visualstudio.com/learn/develop-cloud/ssh-lab-machines)
+
 [Git guide on github](https://github.com/git-guides)
 
 [Getting started on VSCode](https://code.visualstudio.com/docs)
+
+[VSCode SSH Pi](https://www.g7smy.co.uk/2022/04/setting-up-ssh-in-vs-code-to-connect-to-a-raspberry-pi/)
 
 [Platformio IDE for VSCode](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-ide-for-vscode) - a bit outdated
 
