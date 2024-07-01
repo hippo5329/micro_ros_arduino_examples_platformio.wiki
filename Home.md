@@ -282,3 +282,15 @@ You may fork the Blink example, use vscode on windows to clone build and upload 
 vscode on windows --> rpi4 --> esp32
 
 Vscode on windows or Linux desktop is your command center. You can open terminals in vscode on windows to run and launch ros2 on rpi4. A browser (mostly to github.com) and vscode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
+
+## Additional tutorials
+
+[Git guide on github](https://github.com/git-guides)
+
+[Getting started on VSCode](https://code.visualstudio.com/docs)
+
+[Platformio IDE for VSCode](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-ide-for-vscode) - a bit outdated
+
+[ROS2 and VSCode](https://picknik.ai/vscode/docker/ros2/2024/01/23/ROS2-and-VSCode.html) - 2024 very new
+
+[micro-ROS demos on Platformio](https://github.com/hippo5329/micro-ROS-demos-platformio/wiki)
