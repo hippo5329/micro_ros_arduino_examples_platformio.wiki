@@ -269,4 +269,16 @@ Save it to .ssh/config on your Windows account. Press F1 again, search SSH, Remo
 
 ### Edit and build your application on Rpi through VSCode on Windows or Linux desktop
 
-Now the VSCode is connected to the remote Rpi. You may install VSCode extensions, such as Platformio, GitLens etc, to your Rpi. And clone repository from github, edit, build and develop to Rpi from your Windows or Linux desktop. The code will be built on the Rpi. This way, you develop remotely on your VSCode on Windows or Linux desktop. You do not need a monitor connected to your Rpi.
+Now the VSCode is connected to the remote Rpi. Open a terminal in vscode to run command on rpi. Run "ssh-keygen -t ed25519" for rpi and add the public key to your github.
+
+You will install VSCode extensions, such as Platformio, GitLens etc, to your Rpi. And clone repository from github, edit, build and develop to Rpi from your Windows or Linux desktop. The code will be built on the Rpi. This way, you develop remotely on your VSCode on Windows or Linux desktop. You do not need a monitor connected to your Rpi.
+
+You may start with the Blink example. It is the "hello world" for micro-controller. It should be run when we get a new board as a first test.
+
+https://github.com/hippo5329/Blink-platformio
+
+You may fork the Blink example, use vscode on windows to clone build and upload on rp4 to esp32. You will use use "SSH" url to clone your forks instead of "HTTPS" when you clone the other people's repos.
+
+vscode on windows --> rpi4 --> esp32
+
+Vscode on windows or Linux desktop is your command center. You can open terminals in vscode on windows to run and launch ros2 on rpi4. A browser (mostly to github.com) and vscode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
