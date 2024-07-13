@@ -2,40 +2,9 @@
 
 This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) to platformio.
 
-Supported examples:
-
-- micro-ros_subscriber
-- micro-ros_subscriber_twist
-- micro-ros_addtwoints_service
-- micro-ros_time_sync
-- micro-ros_publisher
-- micro-ros_types_handling
-- micro-ros_reconnection_example
-
-Unsupported examples due to specific boards/sensors requirement:
-
-- micro-ros_IMU_ML
-- micro-ros_tf_publisher
-- micro-ros_decibels
-
-Removed examples:
-
-- micro-ros_publisher_ethernet = micro-ros_publisher
-- micro-ros_publisher_wifi = micro-ros_publisher
-
-## Supported boards
-
-portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, nanorp2040connect, pico.
-
-## Supported ROS and Linux distributions
-
-- rolling -- ubuntu 24.04
-- jazzy -- ubuntu 24.04
-- iron -- ubuntu 22.04
-- humble -- ubuntu 22.04 - Recommended
-- (foxy EOL) -- (ubuntu 20.04 EOL)
-
 ## Install the software
+
+The following guide assumes you are building micro-ROS firmware for esp32 on Ubuntu 22.04.
 
 ### Prepare
 
@@ -178,38 +147,40 @@ Screen output of agent after connected.
 
 Open another terminal to check the publisher node and topic as it was in serial transport.
 
-## Add two int service example
+## micro_ros_arduino examples
 
-    cd micro_ros_arduino_examples_platformio/micro-ros_addtwoints_service
+Supported examples:
 
-Build, upload and connect to micro-ROS agent as before. Open another terminal to call the service.
+- micro-ros_subscriber
+- micro-ros_subscriber_twist
+- micro-ros_addtwoints_service
+- micro-ros_time_sync
+- micro-ros_publisher
+- micro-ros_types_handling
+- micro-ros_reconnection_example
 
-    ros2 service call <service_name> <service_type> <arguments>
-    ros2 interface show <type_name>
+Unsupported examples due to specific boards/sensors requirement:
 
-    ros2 service call /addtwoints example_interfaces/srv/AddTwoInts "{ a: 12, b: 13 }"
+- micro-ros_IMU_ML
+- micro-ros_tf_publisher
+- micro-ros_decibels
 
-    ubuntu@better-snipe:~$ ros2 node list
-    /add_twoints_client_rclc
+Removed examples:
 
-    ubuntu@better-snipe:~$ ros2 node info /add_twoints_client_rclc
-    /add_twoints_client_rclc
-    Subscribers:
-    Publishers:
-    Service Servers:
-        /addtwoints: example_interfaces/srv/AddTwoInts
-    Service Clients:
-    Action Servers:
-    Action Clients:
+- micro-ros_publisher_ethernet = micro-ros_publisher
+- micro-ros_publisher_wifi = micro-ros_publisher
 
-    ubuntu@better-snipe:~$ ros2 service list -t
-    /addtwoints [example_interfaces/srv/AddTwoInts]
+## Supported boards
 
-    ubuntu@better-snipe:~$ ros2 service call /addtwoints example_interfaces/srv/AddTwoInts "{ a: 12, b: 23 }"
-    requester: making request: example_interfaces.srv.AddTwoInts_Request(a=12, b=23)
+portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, nanorp2040connect, pico.
 
-    response:
-    example_interfaces.srv.AddTwoInts_Response(sum=35)
+## Supported ROS and Linux distributions
+
+- rolling -- ubuntu 24.04
+- jazzy -- ubuntu 24.04
+- iron -- ubuntu 22.04
+- humble -- ubuntu 22.04 - Recommended
+- (foxy EOL) -- (ubuntu 20.04 EOL)
 
 ## Development on Windows or Linux desktop and use VScode remote development SSH to Rpi4/5
 
@@ -304,3 +275,36 @@ Vscode on windows or Linux desktop is your command center. You can open terminal
 [linorobot2_hardware firmware for mobile robots](https://github.com/hippo5329/linorobot2_hardware/wiki)
 
 [VNC server](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-22-04) Install VNC server on Rpi, and view RVIZ etc on Windows with VNC viewer.
+
+## Add two int service example
+
+    cd micro_ros_arduino_examples_platformio/micro-ros_addtwoints_service
+
+Build, upload and connect to micro-ROS agent as before. Open another terminal to call the service.
+
+    ros2 service call <service_name> <service_type> <arguments>
+    ros2 interface show <type_name>
+
+    ros2 service call /addtwoints example_interfaces/srv/AddTwoInts "{ a: 12, b: 13 }"
+
+    ubuntu@better-snipe:~$ ros2 node list
+    /add_twoints_client_rclc
+
+    ubuntu@better-snipe:~$ ros2 node info /add_twoints_client_rclc
+    /add_twoints_client_rclc
+    Subscribers:
+    Publishers:
+    Service Servers:
+        /addtwoints: example_interfaces/srv/AddTwoInts
+    Service Clients:
+    Action Servers:
+    Action Clients:
+
+    ubuntu@better-snipe:~$ ros2 service list -t
+    /addtwoints [example_interfaces/srv/AddTwoInts]
+
+    ubuntu@better-snipe:~$ ros2 service call /addtwoints example_interfaces/srv/AddTwoInts "{ a: 12, b: 23 }"
+    requester: making request: example_interfaces.srv.AddTwoInts_Request(a=12, b=23)
+
+    response:
+    example_interfaces.srv.AddTwoInts_Response(sum=35)
