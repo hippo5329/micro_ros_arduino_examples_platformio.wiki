@@ -69,7 +69,7 @@ Take micro-ros_publisher as an example, build and upload to esp32.
 
 Then connect to micro-ROS serial agent.
 
-    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 --baudrate 115200
+    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 --baudrate 921600
 
 Screen output after connect.
 
