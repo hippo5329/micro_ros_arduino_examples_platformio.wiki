@@ -2,7 +2,7 @@
 
 This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) to platformio.
 
-## Install the software
+## Install the software tools
 
 The following guide assumes you are building micro-ROS firmware for esp32 on Ubuntu 24.04.
 
@@ -10,7 +10,7 @@ The following guide assumes you are building micro-ROS firmware for esp32 on Ubu
 
 Install Ubuntu 24.04 Desktop. If you use Rpi4/5 as robot computer, you may use [vscode/ssh for remote development on your Windows desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
 
-## Prepare
+### Prepare
 
 Install essential build tools. Remove brltty package which interferes with CH340 USB serial on some esp32 boards.
 
