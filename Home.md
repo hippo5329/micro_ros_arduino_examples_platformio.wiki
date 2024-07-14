@@ -32,7 +32,7 @@ Install essential build tools. Remove brltty package which interferes with CH340
 
 ### Blink - Optional
 
-Blink is the "hello world" for micro-controller. It should be run when we get a new board as the very first test. Change the env "esp32" to the board you use, eg "pico" or "teensy41" etc. Build and upload. The on-board LED should blink every two seconds.
+Blink is the "hello world" for micro-controller. It should be run when we get a new board as the very first test. Clone the example source into your working directory. Change the env "esp32" to the board you use, eg "pico" or "teensy41" etc. Build and upload. The on-board LED should blink every two seconds.
 
     git clone https://github.com/hippo5329/Blink-platformio.git
     cd Blink-platformio
@@ -64,6 +64,8 @@ Blink is the "hello world" for micro-controller. It should be run when we get a 
     source ~/.bashrc
 
 ## Clone examples repository
+
+Clone the examples source into your working directory.
 
     git clone https://github.com/hippo5329/micro_ros_arduino_examples_platformio.git
 
