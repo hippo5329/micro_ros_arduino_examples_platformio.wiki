@@ -79,6 +79,16 @@ Screen output after connect.
     [1718994293.060696] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x64E60CB5, publisher_id: 0x000(3), participant_id: 0x000(1)
     [1718994293.072949] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x64E60CB5, datawriter_id: 0x000(5), publisher_id: 0x000(3)
 
+### use pico
+
+    pio run -e pico -t upload
+    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyACM0
+
+### use teensy41
+
+    pio run -e teensy41 -t upload
+    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyACM0
+
 ## Check topic
 
 Open another terminal to check the publisher node and topic.
@@ -120,7 +130,7 @@ Update micro_ros_arduino_examples_platformio/platformio/platformio.ini with agen
         '-D AGENT_IP={ 192, 168, 1, 100 }'
         '-D AGENT_PORT=8888'
         '-D WIFI_SSID="wifi_ssid"'
-        '-D WIFI_PSK="wifi_password"'
+        '-D WIFI_PASSWORD="wifi_password"'
 
 Take micro-ros_publisher as an example, build and upload to esp32.
 
@@ -239,7 +249,7 @@ Save it to .ssh/config on your Windows account. Press F1 again, search SSH, Remo
 
 ### Edit and build your application on Rpi through VSCode on Windows or Linux desktop
 
-Now the VSCode is connected to the remote Rpi. Open a terminal in vscode to run command on rpi. Run "ssh-keygen -t ed25519" for rpi and add the public key to your github.
+Now the VSCode is connected to the remote Rpi. Open a terminal in vscode to run command on Rpi. Run "ssh-keygen -t ed25519" for Rpi and add the public key to your github.
 
 You will install VSCode extensions, such as Platformio, GitLens etc, to your Rpi. And clone repository from github, edit, build and develop to Rpi from your Windows or Linux desktop. The code will be built on the Rpi. This way, you develop remotely on your VSCode on Windows or Linux desktop. You do not need a monitor connected to your Rpi.
 
@@ -251,7 +261,7 @@ You may fork the Blink example, use vscode on windows to clone build and upload 
 
 vscode on windows --> rpi4 --> esp32
 
-Vscode on windows or Linux desktop is your command center. You can open terminals in vscode on windows to run and launch ros2 on rpi4. A browser (mostly to github.com) and vscode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
+Vscode on windows or Linux desktop is your command center. You can open terminals in vscode on windows to run and launch ros2 on Rpi4. A browser (mostly to github.com) and vscode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
 
 ## Additional tutorials
 
