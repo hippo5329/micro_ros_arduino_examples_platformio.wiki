@@ -8,15 +8,35 @@ The following guide assumes you are building micro-ROS firmware for esp32 on Ubu
 
 ### Install Ubuntu 24.04
 
-Install Ubuntu 24.04 Desktop. If you use Rpi4/5 as robot computer, you may use [vscode/ssh for remote development on your Windows or Linux desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
+Install Ubuntu 24.04 Desktop. Or, if you use Rpi4/5 as robot computer, you may use [vscode/ssh for remote development on your Windows or Linux desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
 
 ### Prepare
 
-Install essential build tools. Remove brltty package which interferes with CH340 USB serial on some esp32 boards.
+Install essential build tools. Remove brltty package which interferes with CH340 USB serial bridge on some esp32 boards.
 
     sudo apt update
     sudo apt remove brltty -y
     sudo apt install python3-venv build-essential cmake git curl -y
+
+### Install Platformio and udev rules
+
+    curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
+    python3 get-platformio.py
+    rm get-platformio.py
+    echo "PATH="$PATH:$HOME/.platformio/penv/bin"" >> ~/.bashrc
+    source ~/.bashrc
+    curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules | sudo tee /etc/udev/rules.d/99-platformio-udev.rules
+    sudo service udev restart
+    sudo usermod -a -G dialout $USER
+    sudo usermod -a -G plugdev $USER
+
+### Blink - Optional
+
+Blink is the "hello world" for micro-controller. It should be run when we get a new board as the very first test. Change the env "esp32" to the board you use, eg "pico" or "teensy41" etc. Build and upload. The on-board LED should blink every two seconds.
+
+    git clone https://github.com/hippo5329/Blink-platformio.git
+    cd Blink-platformio
+    pio run -e esp32 -t upload
 
 ### Install ROS2 Jazzy
 
@@ -42,18 +62,6 @@ Install essential build tools. Remove brltty package which interferes with CH340
     cd ~
     echo "source $HOME/uros_ws/install/setup.bash" >> ~/.bashrc
     source ~/.bashrc
-
-### Install Platformio and udev rules
-
-    curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
-    python3 get-platformio.py
-    rm get-platformio.py
-    echo "PATH="$PATH:$HOME/.platformio/penv/bin"" >> ~/.bashrc
-    source ~/.bashrc
-    curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules | sudo tee /etc/udev/rules.d/99-platformio-udev.rules
-    sudo service udev restart
-    sudo usermod -a -G dialout $USER
-    sudo usermod -a -G plugdev $USER
 
 ## Clone examples repository
 
