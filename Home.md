@@ -4,35 +4,32 @@ This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS
 
 ## Install the software
 
-The following guide assumes you are building micro-ROS firmware for esp32 on Ubuntu 22.04.
+The following guide assumes you are building micro-ROS firmware for esp32 on Ubuntu 24.04.
 
-### Prepare
+### Install Ubuntu 24.04
+
+Install Ubuntu 24.04 Desktop. If you use Rpi4/5 as robot computer, you may use [vscode/ssh for remote development on your Windows desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
+
+## Prepare
 
 Install essential build tools. Remove brltty package which interferes with CH340 USB serial on some esp32 boards.
 
+    sudo apt update
     sudo apt remove brltty -y
     sudo apt install python3-venv build-essential cmake git curl -y
 
-### Install ROS2
+### Install ROS2 Jazzy
 
-Install ROS2. Make sure the ROS2 setup is sourced.
-
-Replace "humble" with the ROS distro you will use.
-
-    sudo apt update && sudo apt install -y curl
     sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
     sudo apt update
-    sudo apt install -y ros-humble-desktop ros-dev-tools python3-colcon-common-extensions python3-pip
-    sudo apt update
+    sudo apt install -y ros-jazzy-desktop ros-dev-tools python3-colcon-common-extensions python3-pip
     sudo rosdep init
     rosdep update
-    echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+    echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
     source ~/.bashrc
 
 ### Build micro-ROS agent
-
-As we do not use micro_ros_setup to build firmware, we do not need to install micro_ros_setup. We can build micro-ROS agent without micro_ros_setup.
 
     mkdir ~/uros_ws/src -p
     cd ~/uros_ws/src
@@ -56,7 +53,7 @@ As we do not use micro_ros_setup to build firmware, we do not need to install mi
     sudo usermod -a -G dialout $USER
     sudo usermod -a -G plugdev $USER
 
-### Clone examples repository
+## Clone examples repository
 
     git clone https://github.com/hippo5329/micro_ros_arduino_examples_platformio.git
 
@@ -147,6 +144,20 @@ Screen output of agent after connected.
 
 Open another terminal to check the publisher node and topic as it was in serial transport.
 
+## Supported ROS and Linux distributions
+
+The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs.
+
+- rolling -- ubuntu 24.04
+- jazzy -- ubuntu 24.04 -- recommended
+- iron -- ubuntu 22.04
+- humble -- ubuntu 22.04
+- (foxy EOL) -- (ubuntu 20.04 EOL)
+
+## Supported boards
+
+portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, nanorp2040connect, pico.
+
 ## micro_ros_arduino examples
 
 Supported examples:
@@ -169,18 +180,6 @@ Removed examples:
 
 - micro-ros_publisher_ethernet = micro-ros_publisher
 - micro-ros_publisher_wifi = micro-ros_publisher
-
-## Supported boards
-
-portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, nanorp2040connect, pico.
-
-## Supported ROS and Linux distributions
-
-- rolling -- ubuntu 24.04
-- jazzy -- ubuntu 24.04
-- iron -- ubuntu 22.04
-- humble -- ubuntu 22.04 - Recommended
-- (foxy EOL) -- (ubuntu 20.04 EOL)
 
 ## Development on Windows or Linux desktop and use VScode remote development SSH to Rpi4/5
 
@@ -223,7 +222,7 @@ Open browser. Sign-in to your github. In Profile - Settings - SSH and GPG keys -
 
 ### Import SSH key from github to Rpi
 
-You may create your Rpi SD card using RPI Imager, select "Ubuntu 22.04 LTS Server" to run ROS2 Humble or "Ubuntu 24.04 LTS Server" to run ROS2 Jazzy. Then setup your WIFI keys, username, password and ssh key XXXXXX. Or, after you login the Rpi on screen or ssh, import the ssk key from github.
+You may create your Rpi SD card using RPI Imager, select "Ubuntu 24.04 LTS Server" to run ROS2 Jazzy. Then setup your WIFI keys, username, password and ssh key XXXXXX. Or, after you login the Rpi on screen or ssh, import the ssk key from github.
 
     sudo apt install -y ssh-import-id
     ssh-import-id-gh <your github account name>
