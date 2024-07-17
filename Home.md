@@ -4,7 +4,7 @@ This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS
 
 ## Install the software tools
 
-The following guide assumes you are building micro-ROS firmware for esp32 on Ubuntu 24.04.
+The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs. The micro_ros_platformio is based on Arduino framework. Most Arduino drivers should work. The following guide assumes you are building esp32 micro-ROS firmware for ROS2 Jazzy on Ubuntu 24.04.
 
 ### Install Ubuntu 24.04
 
@@ -39,6 +39,8 @@ Blink is the "hello world" for micro-controller. It should be run when we get a 
     pio run -e esp32 -t upload
 
 ### Install ROS2 Jazzy
+
+(PS. If you still want to use Humble and Ubuntu 22.04, you will need to replace all commands here from "jazzy" to "humble".)
 
     sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
@@ -167,8 +169,6 @@ Screen output of agent after connected.
 Open another terminal to check the publisher node and topic as it was in serial transport.
 
 ## Supported ROS and Linux distributions
-
-The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs.
 
 - rolling -- ubuntu 24.04
 - jazzy -- ubuntu 24.04 -- recommended
