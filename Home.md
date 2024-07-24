@@ -1,6 +1,6 @@
 # micro_ros_arduino_examples_platformio
 
-This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) to platformio.
+This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) to PlatfromIO.
 
 ## Install the software tools
 
@@ -14,18 +14,19 @@ On Ubuntu graphical login, click setup wheel in the lower right corner, select "
 
 Install low latency kernel and reboot to use new kernel. Default linux kernel is optimized for computation. Switch to low latency kernel will improve realtime response for robot control.
 
-    sudo apt-get install --install-recommends linux-lowlatency
+    sudo apt update
+    sudo apt upgrade -y
+    sudo apt-get install -y --install-recommends linux-lowlatency
     sudo reboot
 
 ### Prepare
 
 Install essential build tools. Remove brltty package which interferes with CH340 USB serial bridge on some esp32 boards.
 
-    sudo apt update
-    sudo apt remove brltty -y
-    sudo apt install python3-venv build-essential cmake git curl -y
+    sudo apt remove -y brltty
+    sudo apt install -y python3-venv build-essential cmake git curl
 
-### Install Platformio and udev rules
+### Install PlatfromIO and udev rules
 
     curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
     python3 get-platformio.py
@@ -65,7 +66,6 @@ Blink is the "hello world" for micro-controller. It should be run when we get a 
     git clone -b $ROS_DISTRO https://github.com/micro-ROS/micro-ROS-Agent.git
     git clone -b $ROS_DISTRO https://github.com/micro-ROS/micro_ros_msgs.git
     cd ..
-    rosdep update
     rosdep install --from-paths src --ignore-src -r -y
     colcon build
     cd ~
@@ -270,17 +270,17 @@ Save it to .ssh/config on your Windows account. Press F1 again, search SSH, Remo
 
 Now the VSCode is connected to the remote Rpi. Open a terminal in vscode to run command on Rpi. Run "ssh-keygen -t ed25519" for Rpi and add the public key to your github.
 
-You will install VSCode extensions, such as Platformio, GitLens etc, to your Rpi. And clone repository from github, edit, build and develop to Rpi from your Windows or Linux desktop. The code will be built on the Rpi. This way, you develop remotely on your VSCode on Windows or Linux desktop. You do not need a monitor connected to your Rpi.
+You will install VSCode extensions, such as PlatfromIO, GitLens etc, to your Rpi. And clone repository from github, edit, build and develop to Rpi from your Windows or Linux desktop. The code will be built on the Rpi. This way, you develop remotely on your VSCode on Windows or Linux desktop. You do not need a monitor connected to your Rpi.
 
 You may start with the Blink example. It is the "hello world" for micro-controller. It should be run when we get a new board as the first test.
 
 https://github.com/hippo5329/Blink-platformio
 
-You may fork the Blink example, use vscode on windows to clone build and upload on rp4 to esp32. You will use use "SSH" url to clone your forks instead of "HTTPS" when you clone the other people's repos.
+You may fork the Blink example, use vscode on Windows to clone build and upload on Rpi4/5 to esp32. You will use use "SSH" url to clone your forks instead of "HTTPS" when you clone the other people's repos.
 
-vscode on windows --> rpi4 --> esp32
+VSCode on Windows --> Rpi4/5 --> esp32
 
-Vscode on windows or Linux desktop is your command center. You can open terminals in vscode on windows to run and launch ros2 on Rpi4. A browser (mostly to github.com) and vscode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
+VSCode on Windows or Linux desktop is your command center. You can open terminals in VSCode on Windows to run and launch ros2 on Rpi4. A browser (mostly to github.com) and VSCode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
 
 Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-trailing-spaces-automatically-in-visual-code-studio/).
 
@@ -296,11 +296,11 @@ Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-tr
 
 [VSCode SSH Pi](https://www.g7smy.co.uk/2022/04/setting-up-ssh-in-vs-code-to-connect-to-a-raspberry-pi/)
 
-[Platformio IDE for VSCode](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-ide-for-vscode) - a bit outdated
+[PlatfromIO IDE for VSCode](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-ide-for-vscode) - a bit outdated
 
 [ROS2 and VSCode](https://picknik.ai/vscode/docker/ros2/2024/01/23/ROS2-and-VSCode.html) - 2024 very new
 
-[micro-ROS demos on Platformio](https://github.com/hippo5329/micro-ROS-demos-platformio/wiki)
+[micro-ROS demos on PlatfromIO](https://github.com/hippo5329/micro-ROS-demos-platformio/wiki)
 
 [linorobot2_hardware firmware for mobile robots](https://github.com/hippo5329/linorobot2_hardware/wiki)
 
