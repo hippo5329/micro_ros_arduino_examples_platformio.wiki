@@ -67,7 +67,7 @@ Blink is the "hello world" for micro-controller. It should be run when we get a 
     rosdep install --from-paths src --ignore-src -r -y
     colcon build
     cd ~
-    echo "source $HOME/uros_ws/install/setup.bash" >> ~/.bashrc
+    echo "source \$HOME/uros_ws/install/setup.bash" >> ~/.bashrc
     source ~/.bashrc
 
 ## Clone examples repository
@@ -279,6 +279,8 @@ You may fork the Blink example, use vscode on windows to clone build and upload 
 vscode on windows --> rpi4 --> esp32
 
 Vscode on windows or Linux desktop is your command center. You can open terminals in vscode on windows to run and launch ros2 on Rpi4. A browser (mostly to github.com) and vscode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
+
+Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-trailing-spaces-automatically-in-visual-code-studio/).
 
 ## Additional tutorials
 
