@@ -10,6 +10,8 @@ The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04.
 
 Install Ubuntu 24.04 Desktop. Or, if you use Rpi4/5 as robot computer, you may use [vscode/ssh for remote development on your Windows or Linux desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
 
+On Ubuntu graphical login, click setup wheel in the lower right corner, select "Ubuntu on Xorg". The RVIZ needs Xorg to work properly.
+
 Install low latency kernel and reboot to use new kernel. Default linux kernel is optimized for computation. Switch to low latency kernel will improve realtime response for robot control.
 
     sudo apt-get install --install-recommends linux-lowlatency
