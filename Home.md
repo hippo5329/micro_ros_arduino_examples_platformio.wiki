@@ -185,7 +185,7 @@ Open another terminal to check the publisher node and topic as it was in serial 
 
 ## Supported boards
 
-portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, nanorp2040connect, pico.
+portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, esp32s3, esp32c3, nanorp2040connect, pico.
 
 ## micro_ros_arduino examples
 
