@@ -284,6 +284,12 @@ VSCode on Windows or Linux desktop is your command center. You can open terminal
 
 Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-trailing-spaces-automatically-in-visual-code-studio/).
 
+## String Array Multiarray
+
+If you use variable size message, such as string, array or multiarray, you have to handle the allocation of the message.
+
+https://micro.ros.org/docs/tutorials/advanced/handling_type_memory/
+
 ## Service Action Parameters
 
 If you use service, action or parameters, you will need to increase RMW allocation with a user meta file. An action requires 3 services and 2 topics. A parameters server requires 5 services.
