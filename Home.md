@@ -294,6 +294,7 @@ https://micro.ros.org/docs/tutorials/advanced/handling_type_memory/
 
 If you use service, action or parameters, you will need to increase RMW allocation with a user meta file. An action requires 3 services and 2 topics. A parameters server requires 5 services.
 
+platformio.ini
 board_microros_user_meta = [action.meta](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/blob/main/platformio/action.meta)
 
 https://micro.ros.org/docs/tutorials/advanced/microxrcedds_rmw_configuration/
