@@ -284,6 +284,13 @@ VSCode on Windows or Linux desktop is your command center. You can open terminal
 
 Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-trailing-spaces-automatically-in-visual-code-studio/).
 
+## Service Server Parameters
+
+If you use service, server or parameters, you will need to increase RMW allocation with a user meta file.
+
+
+https://micro.ros.org/docs/tutorials/advanced/microxrcedds_rmw_configuration/
+
 ## Additional tutorials
 
 [Learn VSCode](https://code.visualstudio.com/learn)
