@@ -288,8 +288,7 @@ Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-tr
 
 If you use service, action or parameters, you will need to increase RMW allocation with a user meta file. An action requires 3 services and 2 topics. A parameters server requires 5 services.
 
-
-
+board_microros_user_meta = action.meta
 
 https://micro.ros.org/docs/tutorials/advanced/microxrcedds_rmw_configuration/
 
