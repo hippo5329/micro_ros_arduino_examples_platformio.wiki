@@ -301,6 +301,8 @@ https://micro.ros.org/docs/tutorials/advanced/microxrcedds_rmw_configuration/
 
 ## Arduino-esp32 API v3.x
 
+There are some [breaking changes](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html) from Arduino-esp32 v2.x to v3.0. The official platformio doesn't support v3. There are community forks to support v3.
+
 Tasmota release Arduino 3.0.5 / IDF 5.1.4+
 Support for the ESP32/ESP32solo1, ESP32C2, ESP32C3, ESP32C6, ESP32S2, ESP32S3 and ESP32-H2
 
