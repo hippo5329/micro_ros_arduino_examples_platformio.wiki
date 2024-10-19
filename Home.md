@@ -299,6 +299,15 @@ board_microros_user_meta = [action.meta](https://github.com/hippo5329/micro_ros_
 
 https://micro.ros.org/docs/tutorials/advanced/microxrcedds_rmw_configuration/
 
+## Arduino 3
+
+Tasmota release Arduino 3.0.5 / IDF 5.1.4+
+Support for the ESP32/ESP32solo1, ESP32C2, ESP32C3, ESP32C6, ESP32S2, ESP32S3 and ESP32-H2
+
+    [platformio]
+    platform = https://github.com/tasmota/platform-espressif32/releases/download/2024.09.10/platform-espressif32.zip
+    framework = arduino
+
 ## Additional tutorials
 
 [Learn VSCode](https://code.visualstudio.com/learn)
