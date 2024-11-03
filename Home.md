@@ -326,6 +326,8 @@ Or, pioarduino,
 
 [Getting started on VSCode](https://code.visualstudio.com/docs)
 
+[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/iron/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html) - very useful guide to ROS2 docker
+
 [VSCode SSH Pi](https://www.g7smy.co.uk/2022/04/setting-up-ssh-in-vs-code-to-connect-to-a-raspberry-pi/)
 
 [PlatfromIO IDE for VSCode](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-ide-for-vscode) - a bit outdated
