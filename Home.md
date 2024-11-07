@@ -340,14 +340,16 @@ Or, pioarduino,
 
 ## Docker
 
-[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/iron/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html) - very useful guide to ROS2 docker
+[An Updated Guide to Docker and ROS 2](https://roboticseabass.com/2023/07/09/updated-guide-docker-and-ros2/)
+
+[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/iron/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html)
 
 [Develop on a remote Docker host](https://code.visualstudio.com/remote/advancedcontainers/develop-remote-host)
 
 [Connect to remote Docker over SSH](https://code.visualstudio.com/docs/containers/ssh)
 
 Docker nodes must be on the same host.
-Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" .
+Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" to use the USB serial port.
 
 ```
 # Open terminal, run docker to install platformio, build and upload the micro-ros firmware to esp32
