@@ -58,6 +58,10 @@ If you want to build the micro-ROS firmware without ROS2 installed, you may set 
 
     export ROS_DISTRO=jazzy
 
+Or, set it in platformio.ini
+
+    board_microros_distro = jazzy
+
 ### Install ROS2 Jazzy
 
 (PS. If you still want to use Humble and Ubuntu 22.04, you will need to replace all commands here from "jazzy" to "humble".)
