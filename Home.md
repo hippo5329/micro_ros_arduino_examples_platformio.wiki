@@ -110,6 +110,12 @@ Screen output after connect.
     [1718994293.060696] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x64E60CB5, publisher_id: 0x000(3), participant_id: 0x000(1)
     [1718994293.072949] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x64E60CB5, datawriter_id: 0x000(5), publisher_id: 0x000(3)
 
+### Micro-ROS serial transport uses serial port exclusively
+
+Both the esp32 programmer and micro-ROS agent use the serial port. They can not run at the same time. You will need to kill the micro-ROS agent to program esp32. And you cannot use serial port to print messages when micro-ROS serial transport is running.
+
+Micro-ROS wifi transport does have such limitation.
+
 ### use pico
 
     pio run -e pico -t upload
