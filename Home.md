@@ -32,6 +32,8 @@ Install essential build tools. Remove brltty package which interferes with CH340
 
 ### Install PlatfromIO and udev rules
 
+Skip this step if you are running on docker.
+
     curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
     python3 get-platformio.py
     rm get-platformio.py
@@ -95,7 +97,7 @@ Take micro-ros_publisher as an example, build and upload to esp32.
     cd micro_ros_arduino_examples_platformio/micro-ros_publisher
     pio run -e esp32 -t upload
 
-Then connect to micro-ROS serial agent.
+Then connect to micro-ROS serial agent. Press "RESET" button on the esp32 if the LED flashing quickly. The simple publisher does not support re-connection and may time-out when there is no connection after reset. Check the re-connection example to solve this issue.
 
     ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 --baudrate 921600
 
