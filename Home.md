@@ -32,8 +32,6 @@ Install essential build tools. Remove brltty package which interferes with CH340
 
 ### Install PlatfromIO and udev rules
 
-Skip this step if you are running on docker.
-
     curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
     python3 get-platformio.py
     rm get-platformio.py
@@ -43,6 +41,8 @@ Skip this step if you are running on docker.
     sudo service udev restart
     sudo usermod -a -G dialout $USER
     sudo usermod -a -G plugdev $USER
+
+Skip the udev step or ignore the udev error if you are running on docker.
 
 ### Blink
 
