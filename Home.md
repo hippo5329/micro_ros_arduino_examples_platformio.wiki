@@ -38,7 +38,7 @@ Install essential build tools. Remove brltty package which interferes with CH340
     sudo usermod -a -G dialout $USER
     sudo usermod -a -G plugdev $USER
 
-### Blink - Optional
+### Blink
 
 Blink is the "hello world" for micro-controller. It should be run when we get a new board as the very first test. Clone the example source into your working directory. Change the env "esp32" to the board you use, eg "pico" or "teensy41" etc. Build and upload. The on-board LED should blink every two seconds.
 
