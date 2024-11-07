@@ -96,6 +96,16 @@ Clone the examples source into your working directory.
 
 All the examples use a shared configuration file platformio/platformioio.ini.
 
+## micro-ROS transports
+
+Micro-ROS supports serial, mutli-serial, udp/wifi and custom transports.
+
+1. If you have a robot computer such as rpi4/5, jetson, laptop or mini PC on your robot. You will connect your micro-ROS controller with USB serial port and use serial transport. This is the most popular use case.
+
+2. If you have several micro-ROS controllers connected to USB ports, you will use multi-serial transport.
+
+3. If you do not have a robot computer on your robot, you can use wifi transport to connect the micro-controller to ROS2 on a remote PC or server.
+
 ## Serial transport
 
 Take micro-ros_publisher as an example, build and upload to esp32.
