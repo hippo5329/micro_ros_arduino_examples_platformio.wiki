@@ -317,7 +317,7 @@ Or, pioarduino,
 ## docker
 
 Docker nodes must be on the same host.
-Only the micro-ros agent docker needs " -v /dev:/dev --privileged" .
+Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" .
 
 ```
 # Open terminal, run docker to install platformio, build and upload the micro-ros firmware to esp32
