@@ -314,6 +314,40 @@ Or, pioarduino,
 
     platform = https://github.com/pioarduino/platform-espressif32/releases/download/51.03.04/platform-espressif32.zip
 
+## docker
+
+Docker nodes must be on the same host.
+Only the micro-ros agent docker needs " -v /dev:/dev --privileged" .
+
+```
+# Open terminal, run docker to install platformio, build and upload the micro-ros firmware to esp32
+
+$ docker run -it -v /dev:/dev --privileged ros:humble
+...
+
+# In another terminal, run micro-ros agent
+
+$ docker run -it -v /dev:/dev --privileged microros/micro-ros-agent:humble serial --dev /dev/ttyUSB0 --baudrate 921600
+[1730936457.655211] info     | TermiosAgentLinux.cpp | init                     | running...             | fd: 3
+[1730936457.656602] info     | Root.cpp           | set_verbose_level        | logger setup           | verbose_level: 4
+[1730936461.765455] info     | Root.cpp           | create_client            | create                 | client_key: 0x7426150A, session_id: 0x81
+[1730936461.765664] info     | SessionManager.hpp | establish_session        | session established    | client_key: 0x7426150A, address: 0
+[1730936461.836409] info     | ProxyClient.cpp    | create_participant       | participant created    | client_key: 0x7426150A, participant_id: 0x000(1)
+[1730936461.886272] info     | ProxyClient.cpp    | create_topic             | topic created          | client_key: 0x7426150A, topic_id: 0x000(2), participant_id: 0x000(1)
+[1730936461.931648] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x7426150A, publisher_id: 0x000(3), participant_id: 0x000(1)
+[1730936461.977454] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x7426150A, datawriter_id: 0x000(5), publisher_id: 0x000(3)
+
+# In another terminal, check the published messages
+
+$ docker run -it ros:humble ros2 topic echo /micro_ros_arduino_node_publisher
+data: 44
+---
+data: 45
+---
+data: 46
+---
+```
+
 ## Additional tutorials
 
 [micro-ROS tutorials](https://micro.ros.org/docs/tutorials) includes important usage information. 
