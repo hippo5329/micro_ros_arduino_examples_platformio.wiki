@@ -314,7 +314,37 @@ Or, pioarduino,
 
     platform = https://github.com/pioarduino/platform-espressif32/releases/download/51.03.04/platform-espressif32.zip
 
-## docker
+## Additional tutorials
+
+[micro-ROS tutorials](https://micro.ros.org/docs/tutorials) includes important usage information. 
+
+[Learn VSCode](https://code.visualstudio.com/learn)
+
+[Learn VSCode SSH](https://code.visualstudio.com/learn/develop-cloud/ssh-lab-machines)
+
+[Git guide on github](https://github.com/git-guides)
+
+[Getting started on VSCode](https://code.visualstudio.com/docs)
+
+[VSCode SSH Pi](https://www.g7smy.co.uk/2022/04/setting-up-ssh-in-vs-code-to-connect-to-a-raspberry-pi/)
+
+[PlatfromIO IDE for VSCode](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-ide-for-vscode) - a bit outdated
+
+[ROS2 and VSCode](https://picknik.ai/vscode/docker/ros2/2024/01/23/ROS2-and-VSCode.html) - 2024 very new
+
+[micro-ROS demos on PlatfromIO](https://github.com/hippo5329/micro-ROS-demos-platformio/wiki)
+
+[linorobot2_hardware firmware for mobile robots](https://github.com/hippo5329/linorobot2_hardware/wiki)
+
+[VNC server](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-22-04) Install VNC server on Rpi, and view RVIZ etc on Windows with VNC viewer.
+
+## Docker
+
+[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/iron/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html) - very useful guide to ROS2 docker
+
+[Develop on a remote Docker host](https://code.visualstudio.com/remote/advancedcontainers/develop-remote-host)
+
+[Connect to remote Docker over SSH](https://code.visualstudio.com/docs/containers/ssh)
 
 Docker nodes must be on the same host.
 Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" .
@@ -347,32 +377,6 @@ data: 45
 data: 46
 ---
 ```
-
-## Additional tutorials
-
-[micro-ROS tutorials](https://micro.ros.org/docs/tutorials) includes important usage information. 
-
-[Learn VSCode](https://code.visualstudio.com/learn)
-
-[Learn VSCode SSH](https://code.visualstudio.com/learn/develop-cloud/ssh-lab-machines)
-
-[Git guide on github](https://github.com/git-guides)
-
-[Getting started on VSCode](https://code.visualstudio.com/docs)
-
-[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/iron/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html) - very useful guide to ROS2 docker
-
-[VSCode SSH Pi](https://www.g7smy.co.uk/2022/04/setting-up-ssh-in-vs-code-to-connect-to-a-raspberry-pi/)
-
-[PlatfromIO IDE for VSCode](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-ide-for-vscode) - a bit outdated
-
-[ROS2 and VSCode](https://picknik.ai/vscode/docker/ros2/2024/01/23/ROS2-and-VSCode.html) - 2024 very new
-
-[micro-ROS demos on PlatfromIO](https://github.com/hippo5329/micro-ROS-demos-platformio/wiki)
-
-[linorobot2_hardware firmware for mobile robots](https://github.com/hippo5329/linorobot2_hardware/wiki)
-
-[VNC server](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-22-04) Install VNC server on Rpi, and view RVIZ etc on Windows with VNC viewer.
 
 ## Add two int service example
 
