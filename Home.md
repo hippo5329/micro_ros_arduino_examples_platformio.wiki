@@ -8,7 +8,7 @@ The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04.
 
 ### If you develope on Windows
 
-If you develope on Windows, you may install vscode with platformio extension or use docker.
+If you develope on Windows, you may install vscode with platformio extension and use docker to run ROS2.
 
 ### Install Ubuntu 24.04 and low latency kernel
 
