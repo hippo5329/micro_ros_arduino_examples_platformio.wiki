@@ -94,6 +94,8 @@ Clone the examples source into your working directory.
 
     git clone https://github.com/hippo5329/micro_ros_arduino_examples_platformio.git
 
+All the examples use a shared configuration file platformio/platformioio.ini.
+
 ## Serial transport
 
 Take micro-ros_publisher as an example, build and upload to esp32.
