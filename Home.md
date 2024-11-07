@@ -6,6 +6,10 @@ This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS
 
 The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs. The micro_ros_platformio is based on Arduino framework. Most Arduino drivers should work. The following guide assumes you are building esp32 micro-ROS firmware for ROS2 Jazzy on Ubuntu 24.04.
 
+### If you develope on Windows
+
+If you develope on Windows, you may install vscode with platformio extension or use docker.
+
 ### Install Ubuntu 24.04 and low latency kernel
 
 Install Ubuntu 24.04 Desktop. Or, if you use Rpi4/5 as robot computer, you may use [vscode/ssh for remote development on your Windows or Linux desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
