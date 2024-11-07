@@ -46,6 +46,12 @@ Blink is the "hello world" for micro-controller. It should be run when we get a 
     cd Blink-platformio
     pio run -e esp32 -t upload
 
+### You may skip the following ROS2 and micro-ROS agent installations
+
+If you want to build the micro-ROS firmware without ROS2 installed, you may set the ROS_DISTRO env to yours, eg, jazzy or humble. Then proceed to build with platformio.
+
+    export ROS_DISTRO=jazzy
+
 ### Install ROS2 Jazzy
 
 (PS. If you still want to use Humble and Ubuntu 22.04, you will need to replace all commands here from "jazzy" to "humble".)
