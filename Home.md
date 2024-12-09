@@ -2,13 +2,23 @@
 
 This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) to PlatfromIO.
 
+## Recommended MCU for beginners : Pico
+
+Pico is cheap and got more resources for robotic than most other MCUs. It has 2M/4M flash, 256K RAM, 16 PWM for motors and 8 PIO for wheel encoders. The USB CDC /ddev/ttyACM0 on Pico works better than USB serial /dev/ttyUSB0 on esp32. Pico should fit for most use cases.If you need more memory for ROS2 services and servers, you can choose Pico2, which has 512K RAM.
+
+Esp32 supports micro-ROS wifi transport and can be used if you do not have a robot computer such as RPI4/5. It has 4M flash, 512K RAM, 16 PWM for motors and 8 pulse counters for wheel encoders.
+
+Teensy41 is fast but more expensive. It has 8M flash, 1M RAM, 31 PWM pins. It uses interrupt-driven encoders.
+
+Most Arduino boards have very limited flash and RAM for micro-ROS. Some have only 32K RAM. They should be avoided.
+
 ## Install the software tools
 
 The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs. The micro_ros_platformio is based on Arduino framework. Most Arduino drivers should work. The following guide assumes you are building esp32 micro-ROS firmware for ROS2 Jazzy on Ubuntu 24.04.
 
-### If you develope on Windows
+### If you develop on Windows
 
-If you develope on Windows, you may install vscode with platformio extension and use docker to run ROS2.
+If you develop on Windows, you may install vscode with platformio extension and use docker to run ROS2.
 
 ### Install Ubuntu 24.04 and low latency kernel
 
