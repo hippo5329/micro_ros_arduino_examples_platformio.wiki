@@ -14,7 +14,7 @@ Most Arduino boards have very limited flash and RAM for micro-ROS. Some have onl
 
 ## Install the software tools
 
-The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs. The micro_ros_platformio is based on Arduino framework. Most Arduino drivers should work. The following guide assumes you are building esp32 micro-ROS firmware for ROS2 Jazzy on Ubuntu 24.04.
+The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs. The micro_ros_platformio is based on Arduino framework. Most Arduino drivers should work. The following guide assumes you are building pico micro-ROS firmware for ROS2 Jazzy on Ubuntu 24.04.
 
 ### If you develop on Windows
 
@@ -54,11 +54,11 @@ Skip the udev step or ignore the udev error if you are running on docker.
 
 ### Blink
 
-Blink is the "hello world" for micro-controller. It should be run when we get a new board as the very first test. Clone the example source into your working directory. Change the env "esp32" to the board you use, eg "pico" or "teensy41" etc. Build and upload. The on-board LED should blink every two seconds.
+Blink is the "hello world" for micro-controller. It should be run when we get a new board as the very first test. Clone the example source into your working directory. Change the env "pico" to the board you use, eg "esp32" or "teensy41" etc. Build and upload. The on-board LED should blink every two seconds.
 
     git clone https://github.com/hippo5329/Blink-platformio.git
     cd Blink-platformio
-    pio run -e esp32 -t upload
+    pio run -e pico -t upload
 
 ### You may skip the following ROS2 and micro-ROS agent installations
 
@@ -116,14 +116,14 @@ Micro-ROS supports serial, mutli-serial, udp/wifi and custom transports.
 
 ## Serial transport
 
-Take micro-ros_publisher as an example, build and upload to esp32.
+Take micro-ros_publisher as an example, build and upload to pico.
 
     cd micro_ros_arduino_examples_platformio/micro-ros_publisher
-    pio run -e esp32 -t upload
+    pio run -e pico -t upload
 
-Then connect to micro-ROS serial agent. Press "RESET" button on the esp32 if the LED flashing quickly. The simple publisher does not support re-connection and may time-out when there is no connection after reset. Check the re-connection example to solve this issue.
+Then connect to micro-ROS serial agent. Press "RESET" button on the pico if the LED flashing quickly. The simple publisher does not support re-connection and may time-out when there is no connection after reset. Check the re-connection example to solve this issue.
 
-    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 --baudrate 921600
+    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyACM0 --baudrate 921600
 
 Screen output after connect.
 
@@ -138,7 +138,7 @@ Screen output after connect.
 
 ### Micro-ROS serial transport uses serial port exclusively
 
-Both the esp32 programmer and micro-ROS agent use the serial port. They can not run at the same time. You will need to kill the micro-ROS agent to program esp32. And you cannot use serial port to print messages when micro-ROS serial transport is running.
+Both the pico programmer and micro-ROS agent use the serial port. They can not run at the same time. You will need to kill the micro-ROS agent to program pico. And you cannot use serial port to print messages when micro-ROS serial transport is running.
 
 Micro-ROS wifi transport does have such limitation.
 
@@ -318,9 +318,9 @@ You may start with the Blink example. It is the "hello world" for micro-controll
 
 https://github.com/hippo5329/Blink-platformio
 
-You may fork the Blink example, use vscode on Windows to clone build and upload on Rpi4/5 to esp32. You will use use "SSH" url to clone your forks instead of "HTTPS" when you clone the other people's repos.
+You may fork the Blink example, use vscode on Windows to clone build and upload on Rpi4/5 to pico. You will use use "SSH" url to clone your forks instead of "HTTPS" when you clone the other people's repos.
 
-VSCode on Windows --> Rpi4/5 --> esp32
+VSCode on Windows --> Rpi4/5 --> pico
 
 VSCode on Windows or Linux desktop is your command center. You can open terminals in VSCode on Windows to run and launch ros2 on Rpi4. A browser (mostly to github.com) and VSCode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
 
@@ -378,34 +378,32 @@ https://micro.ros.org/docs/tutorials/advanced/microxrcedds_rmw_configuration/
 Docker nodes must be on the same host.
 Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" to use the USB serial port.
 
-```
-# Open terminal, run docker to install platformio, build and upload the micro-ros firmware to esp32
+    # Open terminal, run docker to install platformio, build and upload the micro-ros firmware to pico
 
-$ docker run -it -v /dev:/dev --privileged ros:humble
-...
+    $ docker run -it -v /dev:/dev --privileged ros:humble
+    ...
 
-# In another terminal, run micro-ros agent
+    # In another terminal, run micro-ros agent
 
-$ docker run -it -v /dev:/dev --privileged microros/micro-ros-agent:humble serial --dev /dev/ttyUSB0 --baudrate 921600
-[1730936457.655211] info     | TermiosAgentLinux.cpp | init                     | running...             | fd: 3
-[1730936457.656602] info     | Root.cpp           | set_verbose_level        | logger setup           | verbose_level: 4
-[1730936461.765455] info     | Root.cpp           | create_client            | create                 | client_key: 0x7426150A, session_id: 0x81
-[1730936461.765664] info     | SessionManager.hpp | establish_session        | session established    | client_key: 0x7426150A, address: 0
-[1730936461.836409] info     | ProxyClient.cpp    | create_participant       | participant created    | client_key: 0x7426150A, participant_id: 0x000(1)
-[1730936461.886272] info     | ProxyClient.cpp    | create_topic             | topic created          | client_key: 0x7426150A, topic_id: 0x000(2), participant_id: 0x000(1)
-[1730936461.931648] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x7426150A, publisher_id: 0x000(3), participant_id: 0x000(1)
-[1730936461.977454] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x7426150A, datawriter_id: 0x000(5), publisher_id: 0x000(3)
+    $ docker run -it -v /dev:/dev --privileged microros/micro-ros-agent:humble serial --dev /dev/ttyACM0 --baudrate 921600
+    [1730936457.655211] info     | TermiosAgentLinux.cpp | init                     | running...             | fd: 3
+    [1730936457.656602] info     | Root.cpp           | set_verbose_level        | logger setup           | verbose_level: 4
+    [1730936461.765455] info     | Root.cpp           | create_client            | create                 | client_key: 0x7426150A, session_id: 0x81
+    [1730936461.765664] info     | SessionManager.hpp | establish_session        | session established    | client_key: 0x7426150A, address: 0
+    [1730936461.836409] info     | ProxyClient.cpp    | create_participant       | participant created    | client_key: 0x7426150A, participant_id: 0x000(1)
+    [1730936461.886272] info     | ProxyClient.cpp    | create_topic             | topic created          | client_key: 0x7426150A, topic_id: 0x000(2), participant_id: 0x000(1)
+    [1730936461.931648] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x7426150A, publisher_id: 0x000(3), participant_id: 0x000(1)
+    [1730936461.977454] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x7426150A, datawriter_id: 0x000(5), publisher_id: 0x000(3)
 
-# In another terminal, check the published messages
+In another terminal, check the published messages
 
-$ docker run -it ros:humble ros2 topic echo /micro_ros_arduino_node_publisher
-data: 44
----
-data: 45
----
-data: 46
----
-```
+    $ docker run -it ros:humble ros2 topic echo /micro_ros_arduino_node_publisher
+    data: 44
+    ---
+    data: 45
+    ---
+    data: 46
+    ---
 
 ## Add two int service example
 
