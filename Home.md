@@ -4,7 +4,7 @@ This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS
 
 ## Recommended MCU for beginners : Pico
 
-Pico is cheap and got more resources for robotic than most other MCUs. It has 2M/4M flash, 256K RAM, 16 PWM for motors and 8 PIO for wheel encoders. The USB CDC /ddev/ttyACM0 on Pico works better than USB serial /dev/ttyUSB0 on esp32. Pico should fit for most use cases.If you need more memory for ROS2 services and servers, you can choose Pico2, which has 512K RAM.
+Pico is cheap and got more resources for robotic than most other MCUs. It has 2M/4M flash, 256K RAM, 16 PWM for motors and 8 PIO for wheel encoders. The USB CDC /dev/ttyACM0 on Pico works better than USB serial /dev/ttyUSB0 on esp32. Pico should fit for most use cases.If you need more memory for ROS2 services and servers, you can choose Pico2, which has 512K RAM.
 
 Esp32 supports micro-ROS wifi transport and can be used if you do not have a robot computer such as RPI4/5. It has 4M flash, 512K RAM, 16 PWM for motors and 8 pulse counters for wheel encoders.
 
