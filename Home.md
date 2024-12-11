@@ -2,9 +2,9 @@
 
 This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) to PlatfromIO.
 
-## Recommended MCU for beginners : pico
+## Recommended MCU for beginners : pico2 pico
 
-Pico is cheap and got more resources for robotic than most other MCUs. It has 2M/4M flash, 256K RAM, 16 PWM for motors and 8 PIO for wheel encoders. The USB CDC /dev/ttyACM0 on pico works better than USB serial /dev/ttyUSB0 on esp32. Pico should fit for most use cases. If you need more memory for ROS2 services and servers, you can choose pico2, which has 512K RAM.
+Pico2/pico are cheap and got more resources for robotic than most other MCUs. They have 4M/2M flash, 521/256K RAM, 24/16 PWM for motors and 12/8 PIO state-machines for wheel encoders. The USB CDC /dev/ttyACM0 on pico2/pico works better than USB serial /dev/ttyUSB0 on esp32. Pico2 and pico share the same pinout. Because their prices are very close, you should choose pico2.
 
 Esp32 supports micro-ROS wifi transport and can be used if you do not have a robot computer such as RPI4/5. It has 4M flash, 512K RAM, 16 PWM for motors and 8 pulse counters for wheel encoders.
 
@@ -142,10 +142,15 @@ Both the pico programmer and micro-ROS agent use the serial port. They can not r
 
 Micro-ROS wifi transport does have such limitation.
 
-### use pico
+### use pico2
 
-    pio run -e pico -t upload
+    pio run -e pico2 -t upload
     ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyACM0
+
+### use esp32
+
+    pio run -e esp32 -t upload
+    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0
 
 ### use teensy41
 
