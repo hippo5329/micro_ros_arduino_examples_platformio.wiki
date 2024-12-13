@@ -193,7 +193,7 @@ Open another terminal to check the publisher node and topic.
     data: 164
     ---
 
-## Wifi transport
+## Wifi transport - esp32
 
 Update micro_ros_arduino_examples_platformio/platformio/platformio.ini with agent ip (ie. your computer's ip) and wifi keys.
 
@@ -230,6 +230,8 @@ Open another terminal to check the publisher node and topic as it was in serial 
 
 ## NativeEthernet transport - teensy41 ethernet kit
 
+Follow the [ethernet kit guide](https://www.pjrc.com/store/ethernet_kit.html) to build the hardware. Test it with Arduino examples - native ethernet - web server. You should make sure the hardware works before proceeding.
+
 Update micro_ros_arduino_examples_platformio/platformio/platformio.ini with your network settings.
 
     [env]
@@ -245,22 +247,7 @@ Take micro-ros_reconnection_example as an example, build and upload to teensy41.
     cd micro_ros_arduino_examples_platformio/micro-ros_reconnection_example
     pio run -e teensy41_eth -t upload
 
-Run micro-ROS agent.
-
-    ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
-
-Screen output of agent after connected.
-
-    [1719004509.846308] info     | UDPv4AgentLinux.cpp | init                     | running...             | port: 8888
-    [1719004509.846534] info     | Root.cpp           | set_verbose_level        | logger setup           | verbose_level: 4
-    [1719004511.136599] info     | Root.cpp           | create_client            | create                 | client_key: 0x6CFC0C00, session_id: 0x81
-    [1719004511.136763] info     | SessionManager.hpp | establish_session        | session established    | client_key: 0x6CFC0C00, address: 192.168.1.101:47138
-    [1719004511.348916] info     | ProxyClient.cpp    | create_participant       | participant created    | client_key: 0x6CFC0C00, participant_id: 0x000(1)
-    [1719004511.399397] info     | ProxyClient.cpp    | create_topic             | topic created          | client_key: 0x6CFC0C00, topic_id: 0x000(2), participant_id: 0x000(1)
-    [1719004511.416526] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x6CFC0C00, publisher_id: 0x000(3), participant_id: 0x000(1)
-    [1719004511.461559] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x6CFC0C00, datawriter_id: 0x000(5), publisher_id: 0x000(3)
-
-Open another terminal to check the publisher node and topic as it was in serial transport.
+The native ethernet transport uses the same udp4 protocol as wifi transport. Follow the wifi transport guide to bring up the agent and check topic.
 
 ## Supported ROS and Linux distributions
 
