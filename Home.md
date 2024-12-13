@@ -66,7 +66,7 @@ Platformio does not require ROS2 installation to build micro-ROS firmware. If yo
 
     export ROS_DISTRO=jazzy
 
-Or, set it in platformio.ini
+Or, set it in platformio/platformio.ini
 
     board_microros_distro = jazzy
 
@@ -74,13 +74,14 @@ Or, set it in platformio.ini
 
 (PS. If you still want to use Humble and Ubuntu 22.04, you will need to replace all commands here from "jazzy" to "humble".)
 
+    export ROS_DISTRO=jazzy
     sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
     sudo apt update
-    sudo apt install -y ros-jazzy-desktop ros-dev-tools python3-colcon-common-extensions python3-pip
+    sudo apt install -y ros-$ROS_DISTRO-desktop ros-dev-tools python3-colcon-common-extensions python3-pip
     sudo rosdep init
     rosdep update
-    echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+    echo "source /opt/ros/$ROS_DISTRO/setup.bash" >> ~/.bashrc
     source ~/.bashrc
 
 ### Build micro-ROS agent
