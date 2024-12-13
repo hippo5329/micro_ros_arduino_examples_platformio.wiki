@@ -116,12 +116,12 @@ Micro-ROS supports serial, mutli-serial, udp/wifi and custom transports.
 
 ## Serial transport
 
-Take micro-ros_publisher as an example, build and upload to pico.
+Take micro-ros_reconnection_example as an example, build and upload to pico.
 
-    cd micro_ros_arduino_examples_platformio/micro-ros_publisher
+    cd micro_ros_arduino_examples_platformio/micro-ros_reconnection_example
     pio run -e pico -t upload
 
-Then connect to micro-ROS serial agent. Press "RESET" button on the pico if the LED flashing quickly. The simple publisher does not support re-connection and may time-out when there is no connection after reset. Check the re-connection example to solve this issue.
+Then connect to micro-ROS serial agent.
 
     ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyACM0 --baudrate 921600
 
@@ -136,9 +136,11 @@ Screen output after connect.
     [1718994293.060696] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x64E60CB5, publisher_id: 0x000(3), participant_id: 0x000(1)
     [1718994293.072949] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x64E60CB5, datawriter_id: 0x000(5), publisher_id: 0x000(3)
 
-### Micro-ROS serial transport uses serial port exclusively
+You may use Ctrl-C to kill the agent. Then run the agent again. It will reconnect to the agent.
 
-Both the pico programmer and micro-ROS agent use the serial port. They can not run at the same time. You will need to kill the micro-ROS agent to program pico. And you cannot use serial port to print messages when micro-ROS serial transport is running.
+### micro-ROS serial transport uses serial port exclusively
+
+Both the pico programmer and micro-ROS agent use the same serial port. They can not run at the same time. You will need to kill the micro-ROS agent to program pico. And you cannot use serial port to print messages when micro-ROS serial transport is running.
 
 Micro-ROS wifi transport does have such limitation.
 
@@ -162,24 +164,28 @@ Micro-ROS wifi transport does have such limitation.
 Open another terminal to check the publisher node and topic.
 
     ubuntu@better-snipe:~$ ros2 node list
-    /micro_ros_arduino_node
+    /int32_publisher_rclc
 
-    ubuntu@better-snipe:~$ ros2 node info /micro_ros_arduino_node
-    /micro_ros_arduino_node
-    Subscribers:
-    Publishers:
-        /micro_ros_arduino_node_publisher: std_msgs/msg/Int32
-    Service Servers:
-    Service Clients:
-    Action Servers:
-    Action Clients:
+    ubuntu@better-snipe:~$ ros2 node info /int32_publisher_rclc
+    /int32_publisher_rclc
+      Subscribers:
+
+      Publishers:
+        /std_msgs_msg_Int32: std_msgs/msg/Int32
+      Service Servers:
+
+      Service Clients:
+
+      Action Servers:
+
+      Action Clients:
 
     ubuntu@better-snipe:~$ ros2 topic list -t
-    /micro_ros_arduino_node_publisher [std_msgs/msg/Int32]
+    /std_msgs_msg_Int32 [std_msgs/msg/Int32]
     /parameter_events [rcl_interfaces/msg/ParameterEvent]
     /rosout [rcl_interfaces/msg/Log]
 
-    ubuntu@better-snipe:~$ ros2 topic echo /micro_ros_arduino_node_publisher
+    ubuntu@better-snipe:~$ ros2 topic echo /std_msgs_msg_Int32
     data: 162
     ---
     data: 163
@@ -200,12 +206,46 @@ Update micro_ros_arduino_examples_platformio/platformio/platformio.ini with agen
         '-D WIFI_SSID="wifi_ssid"'
         '-D WIFI_PASSWORD="wifi_password"'
 
-Take micro-ros_publisher as an example, build and upload to esp32.
+Take micro-ros_reconnection_example as an example, build and upload to esp32.
 
-    cd micro_ros_arduino_examples_platformio/micro-ros_publisher
+    cd micro_ros_arduino_examples_platformio/micro-ros_reconnection_example
     pio run -e esp32_wifi -t upload
 
 Run micro-ROS wifi agent.
+
+    ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+
+Screen output of agent after connected.
+
+    [1719004509.846308] info     | UDPv4AgentLinux.cpp | init                     | running...             | port: 8888
+    [1719004509.846534] info     | Root.cpp           | set_verbose_level        | logger setup           | verbose_level: 4
+    [1719004511.136599] info     | Root.cpp           | create_client            | create                 | client_key: 0x6CFC0C00, session_id: 0x81
+    [1719004511.136763] info     | SessionManager.hpp | establish_session        | session established    | client_key: 0x6CFC0C00, address: 192.168.1.101:47138
+    [1719004511.348916] info     | ProxyClient.cpp    | create_participant       | participant created    | client_key: 0x6CFC0C00, participant_id: 0x000(1)
+    [1719004511.399397] info     | ProxyClient.cpp    | create_topic             | topic created          | client_key: 0x6CFC0C00, topic_id: 0x000(2), participant_id: 0x000(1)
+    [1719004511.416526] info     | ProxyClient.cpp    | create_publisher         | publisher created      | client_key: 0x6CFC0C00, publisher_id: 0x000(3), participant_id: 0x000(1)
+    [1719004511.461559] info     | ProxyClient.cpp    | create_datawriter        | datawriter created     | client_key: 0x6CFC0C00, datawriter_id: 0x000(5), publisher_id: 0x000(3)
+
+Open another terminal to check the publisher node and topic as it was in serial transport.
+
+## NativeEthernet transport - teensy41 ethernet kit
+
+Update micro_ros_arduino_examples_platformio/platformio/platformio.ini with your network settings.
+
+    [env]
+    ...
+    build_flags =
+        '-D LOCAL_MAC={ 0xAA, 0xBB, 0xCC, 0xEE, 0xDD, 0xFF }'
+        '-D LOCAL_IP={ 192, 168, 1, 101 }'
+        '-D AGENT_IP={ 192, 168, 1, 100 }'
+        '-D AGENT_PORT=8888'
+
+Take micro-ros_reconnection_example as an example, build and upload to teensy41.
+
+    cd micro_ros_arduino_examples_platformio/micro-ros_reconnection_example
+    pio run -e teensy41_eth -t upload
+
+Run micro-ROS agent.
 
     ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
 
@@ -232,7 +272,7 @@ Open another terminal to check the publisher node and topic as it was in serial 
 
 ## Supported boards
 
-portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, esp32s3, esp32c3, nanorp2040connect, pico.
+portenta_h7_m7, teensy41, teensy40, teensy36, teensy35, teensy31, due, zero, olimex_e407, esp32, esp32s3, esp32c3, nanorp2040connect, pico, pico2.
 
 ## micro_ros_arduino examples
 
