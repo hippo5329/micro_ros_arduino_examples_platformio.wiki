@@ -124,7 +124,7 @@ Take micro-ros_reconnection_example as an example, build and upload to pico.
 
 Then connect to micro-ROS serial agent.
 
-    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyACM0 --baudrate 921600
+    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyACM0
 
 Screen output after connect.
 
@@ -153,7 +153,7 @@ Micro-ROS wifi transport does have such limitation.
 ### use esp32
 
     pio run -e esp32 -t upload
-    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0
+    ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 --baudrate 921600
 
 ### use teensy41
 
