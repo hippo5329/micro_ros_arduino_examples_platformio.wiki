@@ -92,7 +92,7 @@ Or, set it in platformio/platformio.ini
     git clone -b $ROS_DISTRO https://github.com/micro-ROS/micro_ros_msgs.git
     cd ..
     rosdep install --from-paths src --ignore-src -r -y
-    colcon build
+    colcon build --symlink-install
     cd ~
     echo "source \$HOME/uros_ws/install/setup.bash" >> ~/.bashrc
     source ~/.bashrc
