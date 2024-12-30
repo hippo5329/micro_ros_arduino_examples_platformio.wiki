@@ -72,7 +72,7 @@ Or, set it in platformio/platformio.ini
 
 ### Install ROS2 Jazzy
 
-(PS. If you still want to use Humble and Ubuntu 22.04, you will need to replace all commands here from "jazzy" to "humble".)
+(PS. If you still want to use Humble and Ubuntu 22.04, you will need to replace the first line with "export ROS_DISTRO=humble".)
 
     export ROS_DISTRO=jazzy
     sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
