@@ -250,6 +250,43 @@ Take micro-ros_reconnection_example as an example, build and upload to teensy41.
 
 The native ethernet transport uses the same udp4 protocol as wifi transport. Follow the wifi transport guide to bring up the agent and check topic.
 
+## String Array Multiarray
+
+If you use variable size message, such as string, array or multiarray, you have to handle the allocation of the message.
+
+[Type Handling](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/tree/main/micro-ros_types_handling)
+
+[String Handling](https://github.com/hippo5329/micro-ROS-demos-platformio/tree/rolling/rclc/string_publisher)
+
+[Handling messages memory in micro-ROS](https://micro.ros.org/docs/tutorials/advanced/handling_type_memory/)
+
+## Service Action Parameters
+
+If you use service, action or parameters, you will need to increase RMW allocation with a user meta file. An action requires 3 services and 2 topics. A parameters server requires 5 services.
+
+platformio.ini
+board_microros_user_meta = [action.meta](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/blob/main/platformio/action.meta)
+
+[Add Two Integers Service](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#add-two-int-service-example)
+
+[Fibonacci Action Server](https://github.com/hippo5329/micro-ROS-demos-platformio/wiki#fibonacci-action-server-demo)
+
+[Parameter Server](https://github.com/hippo5329/micro-ROS-demos-platformio/tree/rolling/rclc/parameter_server)
+
+[Middleware Configuration](https://micro.ros.org/docs/tutorials/advanced/microxrcedds_rmw_configuration/)
+
+## Custom Message Type
+
+If you need custom message type, you will need to add it with extra_packages directory.
+
+[Custom Message](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/tree/main/platformio)
+
+[Complex Message Publisher](https://github.com/hippo5329/micro-ROS-demos-platformio/tree/rolling/rclc/complex_msg_publisher)
+
+[Extra packages](https://github.com/micro-ROS/micro_ros_platformio#extra-packages)
+
+[How to include a custom ROS message in micro-ROS](https://micro.ros.org/docs/tutorials/advanced/create_new_type/)
+
 ## Supported ROS and Linux distributions
 
 - rolling -- ubuntu 24.04
@@ -358,21 +395,6 @@ VSCode on Windows --> Rpi4/5 --> pico
 VSCode on Windows or Linux desktop is your command center. You can open terminals in VSCode on Windows to run and launch ros2 on Rpi4. A browser (mostly to github.com) and VSCode will server your development work. Once you get familiar with this github/vscode/platformio workflow, you will work better then ever. enjoy.
 
 Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-trailing-spaces-automatically-in-visual-code-studio/).
-
-## String Array Multiarray
-
-If you use variable size message, such as string, array or multiarray, you have to handle the allocation of the message.
-
-https://micro.ros.org/docs/tutorials/advanced/handling_type_memory/
-
-## Service Action Parameters
-
-If you use service, action or parameters, you will need to increase RMW allocation with a user meta file. An action requires 3 services and 2 topics. A parameters server requires 5 services.
-
-platformio.ini
-board_microros_user_meta = [action.meta](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/blob/main/platformio/action.meta)
-
-https://micro.ros.org/docs/tutorials/advanced/microxrcedds_rmw_configuration/
 
 ## Additional tutorials
 
