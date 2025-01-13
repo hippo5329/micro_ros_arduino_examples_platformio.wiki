@@ -260,6 +260,17 @@ If you use variable size message, such as string, array or multiarray, you have 
 
 [Handling messages memory in micro-ROS](https://micro.ros.org/docs/tutorials/advanced/handling_type_memory/)
 
+    // allocate dynamic msg memory
+    static micro_ros_utilities_memory_conf_t conf = {0};
+    conf.max_string_capacity = 20;
+    conf.max_ros2_type_sequence_capacity = 10;
+    conf.max_basic_type_sequence_capacity = 10;
+    bool success = micro_ros_utilities_create_message_memory(
+        ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, JointState),
+        &joint_msg,
+        conf
+    );
+
 ## Service Action Parameters
 
 If you use service, action or parameters, you will need to increase RMW allocation with a user meta file. An action requires 3 services and 2 topics. A parameters server requires 5 services.
