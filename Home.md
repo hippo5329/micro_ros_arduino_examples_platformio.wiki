@@ -143,7 +143,7 @@ You may use Ctrl-C to kill the agent. Then run the agent again. It will reconnec
 
 Both the pico programmer and micro-ROS agent use the same serial port. They can not run at the same time. You will need to kill the micro-ROS agent to program pico. And you cannot use serial port to print messages when micro-ROS serial transport is running.
 
-Micro-ROS wifi transport does have such limitation.
+Micro-ROS wifi transport does not have such limitation.
 
 ### use pico2
 
