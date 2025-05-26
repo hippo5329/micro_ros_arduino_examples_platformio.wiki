@@ -20,21 +20,16 @@ The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04.
 
 If you develop on Windows, you may install vscode with platformio extension and use docker to run ROS2.
 
-### Install Ubuntu 24.04 and low latency kernel
+### Install Ubuntu 24.04
 
 Install Ubuntu 24.04 Desktop. Or, if you use Rpi4/5 as robot computer, you may use [vscode/ssh for remote development on your Windows or Linux desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
 
-Install low latency kernel and reboot to use new kernel. Default linux kernel is optimized for computation. Switch to low latency kernel will improve realtime response for robot control.
+### Prepare
+
+Update and install essential build tools. Remove brltty package which interferes with CH340 USB serial bridge on some esp32 boards.
 
     sudo apt update
     sudo apt upgrade -y
-    sudo apt-get install -y --install-recommends linux-lowlatency
-    sudo reboot
-
-### Prepare
-
-Install essential build tools. Remove brltty package which interferes with CH340 USB serial bridge on some esp32 boards.
-
     sudo apt remove -y brltty
     sudo apt install -y python3-venv build-essential cmake git curl
 
@@ -470,6 +465,15 @@ In another terminal, check the published messages
     ---
     data: 46
     ---
+
+## Low latency kernel
+
+Default linux kernel is optimized for computation. Switch to low latency kernel will improve realtime response for robot control.
+
+Install low latency kernel and reboot to use new kernel.
+
+    sudo apt-get install -y --install-recommends linux-lowlatency
+    sudo reboot
 
 ## Add two int service example
 
