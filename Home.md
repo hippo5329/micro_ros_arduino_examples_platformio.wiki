@@ -295,8 +295,7 @@ If you need custom message type, you will need to add it with extra_packages dir
 
 - rolling -- ubuntu 24.04
 - jazzy -- ubuntu 24.04 -- recommended
-- iron -- ubuntu 22.04
-- humble -- ubuntu 22.04
+- humble -- ubuntu 22.04 -- will be EOL in one year
 - (foxy EOL) -- (ubuntu 20.04 EOL)
 
 ## Supported boards
@@ -426,7 +425,7 @@ Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-tr
 
 ## Docker
 
-Docker can be used build and test your micro-ros firmware. It is helpful when you have issues with the build system. Your docker host can be different Linux distro from the container.
+Docker can be used build and test your micro-ros firmware. It is helpful when you have issues with the build system. Your docker host can be different Linux distro from the containers.
 
 Open a terminal, run ros2 docker, follow the beginning of this wiki to prepare, install platformio, clone, build and upload the micro-ros firmware.
 
@@ -460,9 +459,7 @@ Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev -
 
 [Docker for Development: Zero to Hero](https://docs.nav2.org/tutorials/docs/docker_dev.html)
 
-[An Updated Guide to Docker and ROS 2](https://roboticseabass.com/2023/07/09/updated-guide-docker-and-ros2/)
-
-[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/iron/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html)
+[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/jazzy/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html)
 
 [Develop on a remote Docker host](https://code.visualstudio.com/remote/advancedcontainers/develop-remote-host)
 
