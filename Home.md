@@ -35,6 +35,7 @@ Update and install essential build tools. Remove brltty package which interferes
     sudo apt update
     sudo apt upgrade -y
     sudo apt remove -y brltty
+    sudo apt install -y python3-venv build-essential cmake git curl software-properties-common
 
 ### Install PlatfromIO and udev rules
 
