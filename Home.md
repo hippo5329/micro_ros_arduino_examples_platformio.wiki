@@ -16,9 +16,13 @@ Most Arduino boards have very limited flash and RAM for micro-ROS. Some have onl
 
 The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs. The micro_ros_platformio is based on Arduino framework. Most Arduino drivers should work. The following guide assumes you are building pico micro-ROS firmware for ROS2 Jazzy on Ubuntu 24.04.
 
+ROS2 Humble and Ubuntu 22.04 will be EOL in one year. So Humble is not recommended for beginners and new designs. Most examples for Humble can be used for Jazzy without much issues.
+
 ### If you develop on Windows
 
-If you develop on Windows, you may install vscode with platformio extension and use docker to run ROS2.
+If you develop on Windows, you may install vscode with Remote development extensions and install Ubuntu on a Raspberry Pi5/4, Jetson or mini PC to run ROS2.
+
+Running ROS2 on Windows is possible but NOT RECOMMENDED for beginners.
 
 ### Install Ubuntu 24.04
 
@@ -31,7 +35,6 @@ Update and install essential build tools. Remove brltty package which interferes
     sudo apt update
     sudo apt upgrade -y
     sudo apt remove -y brltty
-    sudo apt install -y python3-venv build-essential cmake git curl
 
 ### Install PlatfromIO and udev rules
 
@@ -45,7 +48,7 @@ Update and install essential build tools. Remove brltty package which interferes
     sudo usermod -a -G dialout $USER
     sudo usermod -a -G plugdev $USER
 
-Skip the udev step or ignore the udev error if you are running on docker.
+Skip the udev step or ignore the udev error if you are running on docker. ROS2 installation is not needed to build micro-ROS firmware.
 
 ### Blink
 
@@ -428,16 +431,16 @@ Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-tr
 
 ## Docker
 
-Docker can be used build and test your micro-ros firmware. It is helpful when you have issues with the build system.
+Docker can be used build and test your micro-ros firmware. It is helpful when you have issues with the build system. Your docker host can be different Linux distro from the container.
 
 Open a terminal, run ros2 docker, follow the beginning of this wiki to prepare, install platformio, clone, build and upload the micro-ros firmware.
 
-    $ docker run -it -v /dev:/dev --privileged ros:humble
+    $ docker run -it -v /dev:/dev --privileged ros:jazzy
     ...
 
 In another terminal, run micro-ros agent. You might need to change the serial dev, eg /dev/ttyUSB0 for esp32.
 
-    $ docker run -it -v /dev:/dev --privileged microros/micro-ros-agent:humble serial --dev /dev/ttyACM0 --baudrate 921600
+    $ docker run -it -v /dev:/dev --privileged microros/micro-ros-agent:jazzy serial --dev /dev/ttyACM0 --baudrate 921600
     [1730936457.655211] info     | TermiosAgentLinux.cpp | init                     | running...             | fd: 3
     [1730936457.656602] info     | Root.cpp           | set_verbose_level        | logger setup           | verbose_level: 4
     [1730936461.765455] info     | Root.cpp           | create_client            | create                 | client_key: 0x7426150A, session_id: 0x81
@@ -449,7 +452,7 @@ In another terminal, run micro-ros agent. You might need to change the serial de
 
 In another terminal, check the published messages
 
-    $ docker run -it ros:humble ros2 topic echo /std_msgs_msg_Int32
+    $ docker run -it ros:jazzy ros2 topic echo /std_msgs_msg_Int32
     data: 44
     ---
     data: 45
@@ -458,7 +461,7 @@ In another terminal, check the published messages
     ---
 
 Docker nodes must be on the same host. You may mount working directory to your dockers.
-Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" to use the USB serial port.
+Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" to use the USB serial/programming port. The docker containers run in private docker network. You may add " --net=host" flag to expose ros2 communication to host network.
 
 [Docker for Development: Zero to Hero](https://docs.nav2.org/tutorials/docs/docker_dev.html)
 
