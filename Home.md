@@ -49,7 +49,7 @@ Update and install essential build tools. Remove brltty package which interferes
     sudo usermod -a -G dialout $USER
     sudo usermod -a -G plugdev $USER
 
-Skip the udev step or ignore the udev error if you are running on docker. ROS2 installation is not needed to build micro-ROS firmware.
+Skip the udev step or ignore the udev error if you are running on docker.
 
 ### Blink
 
@@ -59,17 +59,9 @@ Blink is the "hello world" for micro-controller. It should be run when we get a 
     cd Blink-platformio
     pio run -e pico -t upload
 
-### You may skip the following ROS2 and micro-ROS agent installations
-
-Platformio does not require ROS2 installation to build micro-ROS firmware. If you want to build the micro-ROS firmware without ROS2 installed, you may set the ROS_DISTRO env to yours, eg, jazzy or humble. Then proceed to build with platformio.
-
-    export ROS_DISTRO=jazzy
-
-Or, set it in platformio/platformio.ini
-
-    board_microros_distro = jazzy
-
 ### Install ROS2 Jazzy
+
+ROS2 installation is not required to build micro-ROS firmware. You may skip the following ROS2 and micro-ROS agent installations if you only want to build the firmware.
 
 (PS. If you still want to use Humble and Ubuntu 22.04, you will need to replace the first line with "export ROS_DISTRO=humble".)
 
@@ -103,6 +95,8 @@ Clone the examples source into your working directory.
     git clone https://github.com/hippo5329/micro_ros_arduino_examples_platformio.git
 
 All the examples use a shared configuration file platformio/platformioio.ini.
+
+There is no need to specify board_microros_distro in platformio/platformio.ini. We will use the default.
 
 ## micro-ROS transports
 
