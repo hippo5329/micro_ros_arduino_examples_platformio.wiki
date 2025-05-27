@@ -428,23 +428,14 @@ Tip: enable [trailing whitespace trimming](https://linux.how2shout.com/remove-tr
 
 ## Docker
 
-[An Updated Guide to Docker and ROS 2](https://roboticseabass.com/2023/07/09/updated-guide-docker-and-ros2/)
+Docker can be used build and test your micro-ros firmware. It is helpful when you have issues with the build system.
 
-[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/iron/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html)
-
-[Develop on a remote Docker host](https://code.visualstudio.com/remote/advancedcontainers/develop-remote-host)
-
-[Connect to remote Docker over SSH](https://code.visualstudio.com/docs/containers/ssh)
-
-Docker nodes must be on the same host.
-Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" to use the USB serial port.
-
-    # Open terminal, run docker to install platformio, build and upload the micro-ros firmware to pico
+Open a terminal, run ros2 docker, follow the beginning of this wiki to prepare, install platformio, clone, build and upload the micro-ros firmware.
 
     $ docker run -it -v /dev:/dev --privileged ros:humble
     ...
 
-    # In another terminal, run micro-ros agent
+In another terminal, run micro-ros agent. You might need to change the serial dev, eg /dev/ttyUSB0 for esp32.
 
     $ docker run -it -v /dev:/dev --privileged microros/micro-ros-agent:humble serial --dev /dev/ttyACM0 --baudrate 921600
     [1730936457.655211] info     | TermiosAgentLinux.cpp | init                     | running...             | fd: 3
@@ -458,13 +449,26 @@ Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev -
 
 In another terminal, check the published messages
 
-    $ docker run -it ros:humble ros2 topic echo /micro_ros_arduino_node_publisher
+    $ docker run -it ros:humble ros2 topic echo /std_msgs_msg_Int32
     data: 44
     ---
     data: 45
     ---
     data: 46
     ---
+
+Docker nodes must be on the same host. You may mount working directory to your dockers.
+Only the platformio programmer and micro-ros agent dockers need " -v /dev:/dev --privileged" to use the USB serial port.
+
+[Docker for Development: Zero to Hero](https://docs.nav2.org/tutorials/docs/docker_dev.html)
+
+[An Updated Guide to Docker and ROS 2](https://roboticseabass.com/2023/07/09/updated-guide-docker-and-ros2/)
+
+[Setup ROS 2 with VSCode and Docker](https://docs.ros.org/en/iron/How-To-Guides/Setup-ROS-2-with-VSCode-and-Docker-Container.html)
+
+[Develop on a remote Docker host](https://code.visualstudio.com/remote/advancedcontainers/develop-remote-host)
+
+[Connect to remote Docker over SSH](https://code.visualstudio.com/docs/containers/ssh)
 
 ## Low latency kernel
 
