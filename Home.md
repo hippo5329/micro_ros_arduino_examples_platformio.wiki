@@ -243,6 +243,17 @@ Take micro-ros_reconnection_example as an example, build and upload to teensy41.
 
 The native ethernet transport uses the same udp4 protocol as wifi transport. Follow the wifi transport guide to bring up the agent and check topic.
 
+## Known issue of the reconnection example
+
+The reconnection example above is great for learning. But the connection check rmw_uros_ping_agent() after connected might impact performance. So you may disable reconnection if you want best performance.
+
+    case AGENT_CONNECTED:
+    //  EXECUTE_EVERY_N_MS(200, state = (RMW_RET_OK == rmw_uros_ping_agent(100, 1)) ? AGENT_CONNECTED : AGENT_DISCONNECTED;);
+      if (state == AGENT_CONNECTED) {
+        rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100));
+      }
+      break;
+
 ## String Array Multiarray
 
 If you use variable size message, such as string, array or multiarray, you have to handle the allocation of the message.
