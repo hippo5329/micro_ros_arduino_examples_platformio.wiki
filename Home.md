@@ -16,7 +16,7 @@ Most Arduino boards have very limited flash and RAM for micro-ROS. Some have onl
 
 The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs. The micro_ros_platformio is based on Arduino framework. Most Arduino drivers should work. The following guide assumes you are building pico micro-ROS firmware for ROS2 Jazzy on Ubuntu 24.04.
 
-ROS2 Humble and Ubuntu 22.04 will be EOL in one year. So Humble is not recommended for beginners and new designs. Most examples for Humble can be used for Jazzy without much issues.
+ROS2 Humble and Ubuntu 22.04 will be EOL in months. So Humble is not recommended for beginners and new designs. Most examples for Humble can be used for Jazzy without much issues.
 
 ### If you develop on Windows
 
@@ -26,7 +26,7 @@ Running ROS2 on Windows is possible but NOT RECOMMENDED for beginners.
 
 ### Install Ubuntu 24.04
 
-Install Ubuntu 24.04 Desktop. Or, if you use Rpi4/5 as robot computer, you may use [vscode/ssh for remote development on your Windows or Linux desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
+Install Ubuntu 24.04 Desktop. Or, if you use Rpi4/5 as robot computer, you should install Ubuntu Server and use [vscode/ssh for remote development on your Windows or Linux desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
 
 ### Prepare
 
