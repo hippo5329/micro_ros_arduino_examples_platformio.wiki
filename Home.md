@@ -18,15 +18,15 @@ The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04.
 
 ROS2 Humble and Ubuntu 22.04 will be EOL in months. So Humble is not recommended for beginners and new designs. Most examples for Humble can be used for Jazzy without much issues.
 
-### If you develop on Windows
-
-If you develop on Windows, you may install vscode with Remote development extensions and install Ubuntu on a Raspberry Pi5/4, Jetson or mini PC to run ROS2.
-
-Running ROS2 on Windows is possible but NOT RECOMMENDED for beginners.
-
 ### Install Ubuntu 24.04
 
 Install Ubuntu 24.04 Desktop. Or, if you use Rpi4/5 as robot computer, you should install Ubuntu Server and use [vscode/ssh for remote development on your Windows or Linux desktop](https://github.com/hippo5329/micro_ros_arduino_examples_platformio/wiki#development-on-windows-or-linux-desktop-and-use-vscode-remote-development-ssh-to-rpi45).
+
+### If you develop on Windows
+
+If you develop on Windows, you may install vscode with Remote development extensions and install Ubuntu Server on a Raspberry Pi5/4, Jetson or mini PC to run ROS2.
+
+Running ROS2 on Windows is possible but NOT RECOMMENDED for beginners.
 
 ### Prepare
 
