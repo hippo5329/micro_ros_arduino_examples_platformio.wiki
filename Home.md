@@ -61,8 +61,6 @@ Blink is the "hello world" for micro-controller. It should be run when we get a 
 
 ### Install ROS2 Jazzy
 
-ROS2 installation is not required to build micro-ROS firmware. You may skip the following ROS2 and micro-ROS agent installations if you only want to build the firmware.
-
 (PS. If you still want to use Humble and Ubuntu 22.04, you will need to replace the first line with "export ROS_DISTRO=humble".)
 
     export ROS_DISTRO=jazzy
