@@ -1,5 +1,7 @@
 # micro_ros_arduino_examples_platformio
 
+This is a guide to build and run micro-ROS on popular micro-controllers with platformio. It is best to start with a fresh installation. Do not follow the official micro-ROS instructions and do not use micro-ROS setup.
+
 This is a port of examples from [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) to PlatfromIO.
 
 ## Recommended MCU for beginners : pico2 pico
