@@ -90,6 +90,10 @@ Blink is the "hello world" for micro-controller. It should be run when we get a 
     echo "source \$HOME/uros_ws/install/setup.bash" >> ~/.bashrc
     source ~/.bashrc
 
+The ROS2 workspace uros_ws is arbitary. You may use any workspace. You may include the other ROS2 projects.
+This is the classic ROS2 project approach and is a better way to build micro-ROS agent than the official micro-ROS setup.
+
+
 ## Clone examples repository
 
 Clone the examples source into your working directory.
