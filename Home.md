@@ -41,6 +41,16 @@ Update and install essential build tools. Remove brltty package which interferes
     sudo apt remove -y brltty
     sudo apt install -y python3-venv build-essential cmake git curl software-properties-common
 
+### Tuned for better latency and performance
+
+Latency is critical to ROS2 performace. Apply tuned profile for better lantency.
+
+    sudo apt install -y tuned
+    sudo systemctl start tuned
+    sudo systemctl enable tuned
+    sudo tuned-adm profile latency-performance
+    sudo tuned-adm active
+
 ### Install PlatfromIO and udev rules
 
     curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
