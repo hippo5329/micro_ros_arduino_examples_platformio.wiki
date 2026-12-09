@@ -14,6 +14,53 @@ Teensy41 is fast but more expensive. It has 8M flash, 1M RAM, 31 PWM pins. It us
 
 Most Arduino boards have very limited flash and RAM for micro-ROS. Some have only 32K RAM. They should be avoided.
 
+## MCU memory and kernel limits
+
+Not all MCUs support every micro-ROS feature due to RAM and RTOS/kernel limitations:
+
+| Board family | RAM / Kernel | Supported features | Limitations |
+| --- | --- | --- | --- |
+| `sim_mcu` (Linux `platform = native`) | Host RAM + Linux `pthread` | All 7 examples (topics, services, time sync, dynamic types, reconnection) | No physical GPIO/IMU/mic hardware |
+| `esp32` / `esp32s3` / `esp32c3` | 320–512 KB RAM + FreeRTOS (`pthread`) | All 7 examples, Wi-Fi & serial, services, actions, parameter server (`action.meta`) | Higher serial jitter than USB-CDC unless using Wi-Fi or native USB (`esp32s3`) |
+| `pico` / `pico2` / `teensy40` / `teensy41` / `portenta_h7_m7` / `olimex_e407` | 192 KB–1 MB RAM, bare-metal | Topics, time sync, reconnection, services (with sufficient RMW pool) | No POSIX `pthread` kernel (cannot run multithreaded/action demos requiring `pthread`) |
+| `due` / `zero` / `nanorp2040connect` / `teensy3x` | Very low RAM (`colcon_verylowmem.meta` / `colcon_lowmem.meta`) | Basic publisher/subscriber only | Reduced RMW entity pools; services, actions, and large dynamic messages may not fit |
+
+> **Library fork:** These examples use [`hippo5329/micro_ros_platformio`](https://github.com/hippo5329/micro_ros_platformio), which adds ROS 2 Kilted/Lyrical/Rolling support, ESP32 Arduino core 3.x compatibility, and native Linux Sim MCU support.
+
+## Sim MCU (run on Linux without hardware)
+
+Every supported example includes a `[env:sim_mcu]` target powered by [`hippo5329/micro_ros_platformio`](https://github.com/hippo5329/micro_ros_platformio)'s `platform = native` support. It compiles your sketch into a Linux binary that communicates with a real `micro_ros_agent udp4` over POSIX UDP sockets via `rmw_microxrcedds` (`RMW_UXRCE_TRANSPORT=custom`).
+
+Build the native host micro-ROS client workspace once (inside a ROS 2 Jazzy environment):
+
+```bash
+cd micro_ros_arduino_examples_platformio
+./sim_mcu/build_client_ws.sh /tmp/sim_mcu_ws jazzy
+```
+
+Build and run any example:
+
+```bash
+cd micro-ros_publisher
+SIM_MCU_WS=/tmp/sim_mcu_ws ROS_DISTRO=jazzy pio run -e sim_mcu
+```
+
+Start the micro-ROS UDP4 agent in one terminal, and run the simulated MCU in another:
+
+```bash
+# Terminal 1
+ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+
+# Terminal 2
+./.pio/build/sim_mcu/program
+```
+
+Override the agent address with `SIM_MCU_AGENT_IP` / `SIM_MCU_AGENT_PORT` if needed, or run the full automated build + live verification suite:
+
+```bash
+SIM_MCU_WS=/tmp/sim_mcu_ws ./sim_mcu/test_sim_mcu.sh
+```
+
 ## Install the software tools
 
 The latest ROS2 LTS release is Jazzy and the latest Ubuntu LTS release is 24.04. This combination is recommended for beginners and new designs. The micro_ros_platformio is based on Arduino framework. Most Arduino drivers should work. The following guide assumes you are building pico micro-ROS firmware for ROS2 Jazzy on Ubuntu 24.04.
